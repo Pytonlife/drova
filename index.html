@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>дрова.база — драйверы для Windows от всех производителей</title>
+<meta name="description" content="Каталог официальных ссылок на драйверы Windows: Chuwi, ARDOR GAMING, ASUS, Maibenben, Thunderobot и другие. Поиск по ID оборудования.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('drv_theme')||'dark'}catch(e){}</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/unbounded@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/manrope@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5/index.css">
+<style>
+:root{
+  --f-d:'Unbounded Variable',system-ui,sans-serif;
+  --f-b:'Manrope Variable',system-ui,sans-serif;
+  --f-m:'JetBrains Mono Variable',ui-monospace,monospace;
+  --blue:#3d7bff;--cyan:#2bd9ff;--acid:#9be83e;--amber:#ffb224;--red:#ff4d6a;--magenta:#ff5edb;--violet:#8f7bff;
+  --r:18px;--tr:.25s cubic-bezier(.4,0,.2,1);
+}
+[data-theme="dark"]{
+  --bg:#05070f;--bg2:#0a1120;--srf:#0d1526;--srf2:#121d33;--srf3:#182642;
+  --line:#1d2a47;--line2:#2c3d63;--ink:#e9effc;--ink2:#9aa9cc;--ink3:#5f6e91;
+  --scrim:rgba(3,5,12,.72);--glow-o:.5;--mark:rgba(155,232,62,.28);
+  --prime-ink:#fff;--ok:#7ee06a;--warn:#ffb224;--bad:#ff4d6a;--info:#2bd9ff;
+  --shadow:0 24px 60px -28px rgba(0,0,0,.85);
+}
+[data-theme="light"]{
+  --bg:#eef2fa;--bg2:#e4eaf7;--srf:#ffffff;--srf2:#f4f7fd;--srf3:#e9eef9;
+  --line:#d7dfef;--line2:#b9c6e0;--ink:#0d1730;--ink2:#4c5b7d;--ink3:#6b7896;
+  --scrim:rgba(20,28,50,.45);--glow-o:.22;--mark:rgba(61,123,255,.22);
+  --blue:#2456e6;--cyan:#0d8fb8;--acid:#4c9a18;--amber:#b97708;--red:#d92646;--magenta:#c9269e;--violet:#6a53e8;
+  --prime-ink:#fff;--ok:#2e9e1f;--warn:#b97708;--bad:#d92646;--info:#0d8fb8;
+  --shadow:0 24px 50px -30px rgba(30,45,90,.35);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--f-b);background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.55;overflow-x:hidden}
+body.lock{overflow:hidden}
+::selection{background:var(--blue);color:#fff}
+*{scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+::-webkit-scrollbar{width:10px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--blue),var(--cyan));border-radius:8px;border:2px solid var(--bg)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--cyan),var(--blue))}
+.thin-scroll::-webkit-scrollbar{height:6px;width:6px}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input,select,textarea{font-family:inherit;color:var(--ink)}
+.ic{width:18px;height:18px;flex:none;display:inline-block;vertical-align:-4px}
+.ic path,.ic circle,.ic rect{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ic .fil{fill:currentColor;stroke:none}
+mark{background:var(--mark);color:inherit;border-radius:4px;padding:0 2px}
+kbd{font-family:var(--f-m);font-size:.78em;background:var(--srf3);border:1px solid var(--line2);border-bottom-width:2px;border-radius:6px;padding:1px 6px}
+code.mono{font-family:var(--f-m);font-size:.86em;background:var(--srf3);border:1px solid var(--line);border-radius:6px;padding:1px 6px;word-break:break-all}
+/* ---------- background ---------- */
+.bg{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,var(--bg),var(--bg2) 60%,var(--bg));overflow:hidden}
+.bg i{position:absolute;border-radius:50%;filter:blur(90px);opacity:var(--glow-o)}
+.bg .g1{width:56vw;height:56vw;left:-14vw;top:-18vw;background:radial-gradient(circle,rgba(61,123,255,.55),transparent 65%);animation:drift1 26s ease-in-out infinite alternate}
+.bg .g2{width:44vw;height:44vw;right:-12vw;top:6vh;background:radial-gradient(circle,rgba(255,94,219,.32),transparent 65%);animation:drift2 32s ease-in-out infinite alternate}
+.bg .g3{width:50vw;height:50vw;left:22vw;bottom:-24vw;background:radial-gradient(circle,rgba(43,217,255,.30),transparent 65%);animation:drift1 38s ease-in-out infinite alternate-reverse}
+@keyframes drift1{to{transform:translate(9vw,7vh) scale(1.12)}}
+@keyframes drift2{to{transform:translate(-8vw,9vh) scale(.92)}}
+.bg svg.circuit{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.bg .grain{position:absolute;inset:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* ---------- header ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:70;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+.hwrap{max-width:1240px;margin:0 auto;padding:0 24px;height:66px;display:flex;align-items:center;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--f-d);font-weight:700;font-size:17px;letter-spacing:.02em}
+.logo .ic{width:26px;height:26px;color:var(--acid)}
+.logo b{color:var(--cyan);font-weight:700}
+nav.main{display:flex;gap:4px;margin-left:8px}
+nav.main a{font-size:13.5px;font-weight:600;color:var(--ink2);padding:8px 12px;border-radius:10px;transition:var(--tr)}
+nav.main a:hover{color:var(--ink);background:var(--srf2)}
+nav.main a.active{color:var(--cyan);background:color-mix(in srgb,var(--cyan) 12%,transparent)}
+.hacts{margin-left:auto;display:flex;gap:10px;align-items:center}
+.iconbtn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--srf);display:inline-flex;align-items:center;justify-content:center;color:var(--ink2);transition:var(--tr)}
+.iconbtn:hover{color:var(--cyan);border-color:var(--line2);transform:translateY(-1px)}
+#burger{display:none}
+.mmenu{display:none;position:absolute;top:66px;left:0;right:0;background:var(--srf);border-bottom:1px solid var(--line);padding:10px 20px 16px;flex-direction:column;gap:4px}
+.mmenu.open{display:flex}
+.mmenu a{padding:11px 12px;border-radius:10px;font-weight:600;color:var(--ink2)}
+.mmenu a:hover{background:var(--srf2);color:var(--ink)}
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--srf2);color:var(--ink);transition:var(--tr);white-space:nowrap}
+.btn:hover{transform:translateY(-1px);border-color:var(--line2)}
+.btn:active{transform:translateY(0)}
+.btn.prime{background:linear-gradient(120deg,var(--blue),#2456e6);border-color:transparent;color:var(--prime-ink);box-shadow:0 10px 26px -12px rgba(61,123,255,.7)}
+.btn.prime:hover{box-shadow:0 14px 30px -12px rgba(61,123,255,.9)}
+.btn.acid{background:linear-gradient(120deg,var(--acid),#6fc41c);border-color:transparent;color:#0c1503;box-shadow:0 10px 26px -14px rgba(155,232,62,.8)}
+.btn.ghost{background:transparent}
+.btn.sm{padding:7px 12px;font-size:12.5px;border-radius:10px}
+.btn.danger{background:color-mix(in srgb,var(--bad) 14%,transparent);border-color:color-mix(in srgb,var(--bad) 40%,transparent);color:var(--bad)}
+.btn.dis{opacity:.4;pointer-events:none}
+.btn .ic{width:15px;height:15px}
+/* ---------- layout ---------- */
+main{max-width:1240px;margin:0 auto;padding:0 24px}
+section{scroll-margin-top:86px}
+.shead{margin:74px 0 26px}
+.eyebrow{font-family:var(--f-m);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:'';width:26px;height:2px;background:linear-gradient(90deg,var(--cyan),transparent);border-radius:2px}
+.shead h2{font-family:var(--f-d);font-weight:700;font-size:clamp(22px,3.2vw,32px);margin:10px 0 8px}
+.shead p{color:var(--ink2);max-width:640px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+/* ---------- hero ---------- */
+.hero{padding:126px 0 8px;display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.hero-l>*{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+.hero-l>*:nth-child(2){animation-delay:.08s}.hero-l>*:nth-child(3){animation-delay:.16s}.hero-l>*:nth-child(4){animation-delay:.24s}.hero-l>*:nth-child(5){animation-delay:.32s}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.tagchip{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-m);font-size:11.5px;letter-spacing:.08em;color:var(--acid);border:1px solid color-mix(in srgb,var(--acid) 35%,transparent);background:color-mix(in srgb,var(--acid) 9%,transparent);padding:6px 12px;border-radius:99px}
+.tagchip .dot{width:7px;height:7px;border-radius:50%;background:var(--acid);box-shadow:0 0 10px var(--acid);animation:pulse 2.2s infinite}
+@keyframes pulse{50%{opacity:.4}}
+.hero h1{font-family:var(--f-d);font-weight:800;font-size:clamp(27px,4.3vw,46px);line-height:1.16;margin:18px 0 14px;letter-spacing:-.01em}
+.hero h1 .grad{background:linear-gradient(100deg,var(--cyan),var(--blue) 45%,var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{color:var(--ink2);font-size:16px;max-width:560px}
+.hero .sub b{color:var(--ink)}
+.bigsearch{margin-top:24px;display:flex;align-items:center;gap:12px;background:var(--srf);border:1px solid var(--line2);border-radius:16px;padding:6px 8px 6px 18px;box-shadow:var(--shadow);transition:var(--tr)}
+.bigsearch:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 20%,transparent)}
+.bigsearch .ic{color:var(--cyan);width:20px;height:20px}
+.bigsearch input{flex:1;background:none;border:none;outline:none;font-size:16px;padding:12px 0;min-width:0}
+.bigsearch input::placeholder{color:var(--ink3)}
+.bigsearch kbd{margin-right:8px}
+.poprow{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.poprow .lbl{font-size:12.5px;color:var(--ink3);font-weight:600;margin-right:2px}
+.pchip{font-size:12.5px;font-weight:700;padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:var(--srf);color:var(--ink2);transition:var(--tr)}
+.pchip:hover{color:var(--cyan);border-color:var(--cyan);transform:translateY(-2px)}
+/* device manager mock */
+.devman{background:var(--srf);border:1px solid var(--line2);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;animation:up .9s .25s cubic-bezier(.2,.7,.2,1) both;position:relative}
+.devman::after{content:'';position:absolute;inset:-40%;background:radial-gradient(circle at 70% 20%,color-mix(in srgb,var(--cyan) 10%,transparent),transparent 55%);pointer-events:none}
+.dm-bar{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid var(--line);background:var(--srf2)}
+.dm-bar i{width:10px;height:10px;border-radius:50%}
+.dm-bar i:nth-child(1){background:var(--red)}.dm-bar i:nth-child(2){background:var(--amber)}.dm-bar i:nth-child(3){background:var(--acid)}
+.dm-bar span{font-family:var(--f-m);font-size:11.5px;color:var(--ink3);margin-left:6px}
+.dm-body{padding:14px 16px 16px;font-family:var(--f-m);font-size:12.5px}
+.dm-group{color:var(--ink3);font-size:11px;letter-spacing:.06em;margin:10px 0 4px;display:flex;gap:8px;align-items:center}
+.dm-group:first-child{margin-top:0}
+.dm-row{display:flex;align-items:center;gap:9px;padding:6px 8px 6px 22px;border-radius:9px;color:var(--ink2)}
+.dm-row .st{width:15px;height:15px;color:var(--ok)}
+.dm-row.bad{background:color-mix(in srgb,var(--amber) 10%,transparent);border:1px solid color-mix(in srgb,var(--amber) 35%,transparent);color:var(--ink);animation:badpulse 2.4s infinite}
+.dm-row.bad .st{color:var(--amber)}
+@keyframes badpulse{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--amber) 10%,transparent)}}
+.dm-id{color:var(--ink3);font-size:11px;padding:2px 8px 8px 46px}
+.dm-cta{padding:0 16px 16px}
+.dm-foot{border-top:1px solid var(--line);padding:10px 16px;font-family:var(--f-m);font-size:11px;color:var(--amber);display:flex;gap:8px;align-items:center}
+/* stats */
+.stats{display:flex;gap:0;margin:44px 0 6px;border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--srf) 80%,transparent);overflow:hidden}
+.stat{flex:1;padding:18px 22px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:none}
+.stat b{font-family:var(--f-d);font-weight:700;font-size:24px;display:block;background:linear-gradient(100deg,var(--cyan),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:12.5px;color:var(--ink3);font-weight:600}
+/* ---------- catalog toolbar ---------- */
+.cathead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.cathead .cnt{font-family:var(--f-m);font-size:12px;color:var(--ink3);margin-top:6px}
+.cathead .acts{display:flex;gap:8px;flex-wrap:wrap}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 12px}
+.tsearch{flex:1;min-width:220px;display:flex;align-items:center;gap:10px;background:var(--srf);border:1px solid var(--line);border-radius:12px;padding:0 14px;transition:var(--tr)}
+.tsearch:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 18%,transparent)}
+.tsearch .ic{color:var(--ink3);width:16px;height:16px}
+.tsearch input{flex:1;background:none;border:none;outline:none;padding:11px 0;font-size:14px;min-width:0}
+select.sel{background:var(--srf);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:13px;font-weight:600;outline:none;cursor:pointer;transition:var(--tr)}
+select.sel:hover{border-color:var(--line2)}
+select.sel:focus{border-color:var(--blue)}
+.vtoggle{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.vtoggle button{padding:10px 12px;color:var(--ink3);display:flex;transition:var(--tr)}
+.vtoggle button.on{background:var(--srf3);color:var(--cyan)}
+.catchips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:4px}
+.cchip{flex:none;display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--srf);color:var(--ink2);transition:var(--tr)}
+.cchip .ic{width:14px;height:14px;color:var(--h,var(--cyan))}
+.cchip small{font-family:var(--f-m);font-size:10.5px;color:var(--ink3);font-weight:400}
+.cchip:hover{border-color:var(--h,var(--cyan));transform:translateY(-1px)}
+.cchip.on{background:color-mix(in srgb,var(--h,var(--cyan)) 14%,var(--srf));border-color:var(--h,var(--cyan));color:var(--ink)}
+.cchip.on small{color:var(--ink2)}
+.viewsrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 14px}
+.viewsrow .lbl{font-size:12px;color:var(--ink3);font-weight:700;display:flex;align-items:center;gap:6px}
+.vchip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:6px 8px 6px 12px;border-radius:99px;border:1px dashed var(--line2);color:var(--ink2);transition:var(--tr)}
+.vchip:hover{color:var(--cyan);border-color:var(--cyan)}
+.vchip.on{border-style:solid;border-color:var(--acid);color:var(--acid);background:color-mix(in srgb,var(--acid) 8%,transparent)}
+.vchip button{color:var(--ink3);display:flex;padding:2px;border-radius:50%}
+.vchip button:hover{color:var(--bad)}
+.vchip button .ic{width:12px;height:12px}
+.vform{display:none;gap:8px;align-items:center}
+.vform.open{display:inline-flex}
+.vform input{background:var(--srf);border:1px solid var(--line2);border-radius:10px;padding:7px 12px;font-size:12.5px;outline:none;width:170px}
+.vform input:focus{border-color:var(--blue)}
+/* favorites */
+.favblock{margin:6px 0 20px;border:1px solid color-mix(in srgb,var(--amber) 30%,var(--line));border-radius:16px;background:color-mix(in srgb,var(--amber) 4%,var(--srf));padding:14px 16px}
+.favblock .fhead{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:var(--amber);margin-bottom:10px}
+.favblock .fhead .ic{width:15px;height:15px}
+.favblock .fhead small{color:var(--ink3);font-weight:600;margin-left:auto}
+.favstrip{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px}
+.favcard{flex:none;display:flex;align-items:center;gap:9px;background:var(--srf2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:grab;transition:border-color .2s,box-shadow .2s;position:relative}
+.favcard:active{cursor:grabbing}
+.favcard .grip{color:var(--ink3);display:flex}
+.favcard .grip .ic{width:14px;height:14px}
+.favcard .mt{width:30px;height:30px;border-radius:8px;font-size:10px}
+.favcard b{font-size:12.5px;cursor:pointer}
+.favcard b:hover{color:var(--cyan)}
+.favcard .fbtn{color:var(--ink3);display:flex;padding:3px;border-radius:6px}
+.favcard .fbtn:hover{color:var(--cyan);background:var(--srf3)}
+.favcard .fbtn.rm:hover{color:var(--bad)}
+.favcard .fbtn .ic{width:13px;height:13px}
+.favcard.dleft{box-shadow:-4px 0 0 0 var(--cyan)}
+.favcard.dright{box-shadow:4px 0 0 0 var(--cyan)}
+.favcard.dragging{opacity:.4}
+/* ---------- cards grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid.anim .card{animation:cardin .5s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes cardin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.card{position:relative;display:flex;flex-direction:column;gap:11px;background:linear-gradient(160deg,var(--srf2),var(--srf));border:1px solid var(--line);border-radius:var(--r);padding:18px;cursor:pointer;transition:transform .25s cubic-bezier(.2,.7,.2,1),border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--h) 55%,var(--line));box-shadow:0 20px 44px -22px color-mix(in srgb,var(--h) 55%,transparent)}
+.card-top{display:flex;gap:12px;align-items:flex-start}
+.mt{width:46px;height:46px;flex:none;border-radius:13px;display:flex;align-items:center;justify-content:center;font-family:var(--f-d);font-weight:700;font-size:15px;color:var(--h);background:linear-gradient(135deg,color-mix(in srgb,var(--h) 22%,transparent),color-mix(in srgb,var(--h) 6%,transparent));border:1px solid color-mix(in srgb,var(--h) 40%,transparent);transition:transform .25s}
+.card:hover .mt{transform:rotate(-4deg) scale(1.05)}
+.card-id{flex:1;min-width:0}
+.card-id h3{font-size:16.5px;font-weight:800;letter-spacing:.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card-sub{margin-top:3px}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:3px 8px;border-radius:99px}
+.badge .ic{width:11px;height:11px}
+.ok-b{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent);border:1px solid color-mix(in srgb,var(--ok) 30%,transparent)}
+.mine-b{color:var(--violet);background:color-mix(in srgb,var(--violet) 12%,transparent);border:1px solid color-mix(in srgb,var(--violet) 35%,transparent)}
+.star{color:var(--ink3);padding:4px;border-radius:9px;transition:var(--tr);display:flex}
+.star .ic{width:19px;height:19px}
+.star:hover{color:var(--amber);transform:scale(1.15)}
+.star.on{color:var(--amber)}
+.star.on .ic path{fill:currentColor}
+.card-note{font-size:13px;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:40px}
+.card-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cat-chip{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;color:var(--h);background:color-mix(in srgb,var(--h) 11%,transparent);border:1px solid color-mix(in srgb,var(--h) 30%,transparent);padding:3px 9px;border-radius:99px}
+.cat-chip .ic{width:11px;height:11px}
+.winpill{font-family:var(--f-m);font-size:10px;color:var(--ink3);border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+.card-foot{display:flex;gap:8px;align-items:center;margin-top:auto;padding-top:4px}
+.card-foot .btn.prime{background:linear-gradient(120deg,color-mix(in srgb,var(--h) 26%,var(--srf3)),color-mix(in srgb,var(--h) 12%,var(--srf)));border-color:color-mix(in srgb,var(--h) 55%,transparent);color:color-mix(in srgb,var(--h) 80%,#fff);box-shadow:0 8px 20px -12px color-mix(in srgb,var(--h) 70%,transparent)}
+[data-theme="light"] .card-foot .btn.prime{background:color-mix(in srgb,var(--h) 12%,#fff);color:color-mix(in srgb,var(--h) 55%,#000);border-color:color-mix(in srgb,var(--h) 45%,#fff)}
+.card-foot .upd{margin-left:auto;font-family:var(--f-m);font-size:10px;color:var(--ink3)}
+.selbox{position:absolute;top:-7px;left:-7px;width:24px;height:24px;border-radius:8px;background:var(--srf3);border:1px solid var(--line2);display:none;align-items:center;justify-content:center;color:transparent;z-index:2;transition:var(--tr)}
+.selbox .ic{width:14px;height:14px}
+.grid.selecting .selbox{display:flex}
+.grid.selecting .card-foot,.grid.selecting .star{display:none}
+.grid.selecting .card{cursor:pointer}
+.card.sel{border-color:var(--cyan);box-shadow:0 0 0 3px color-mix(in srgb,var(--cyan) 25%,transparent)}
+.card.sel .selbox{background:var(--cyan);color:#04202a;border-color:var(--cyan)}
+.repdot{position:absolute;top:12px;right:12px;width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.grid.selecting .repdot{right:40px}
+/* list view */
+.grid.list{grid-template-columns:1fr;gap:10px}
+.grid.list .card{flex-direction:row;align-items:center;gap:16px;padding:12px 18px}
+.grid.list .card-top{flex:0 0 260px;align-items:center}
+.grid.list .mt{width:38px;height:38px;font-size:12px;border-radius:10px}
+.grid.list .card-note{display:none}
+.grid.list .card-tags{flex:1}
+.grid.list .card-foot{margin:0;padding:0;flex:none}
+.grid.list .card-sub{display:none}
+/* empty */
+.empty{grid-column:1/-1;text-align:center;padding:60px 20px;border:1px dashed var(--line2);border-radius:var(--r);background:var(--srf)}
+.empty .ic{width:44px;height:44px;color:var(--ink3)}
+.empty h3{font-family:var(--f-d);font-size:18px;margin:14px 0 6px}
+.empty p{color:var(--ink2);font-size:14px;margin-bottom:18px}
+.empty .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+/* ---------- hwid ---------- */
+.hwid-wrap{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.steps{display:flex;flex-direction:column;gap:14px;margin-top:6px}
+.step{display:flex;gap:14px;background:var(--srf);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.step b.num{font-family:var(--f-m);font-size:12px;color:var(--acid);border:1px solid color-mix(in srgb,var(--acid) 40%,transparent);background:color-mix(in srgb,var(--acid) 8%,transparent);width:34px;height:34px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.step p{font-size:13.5px;color:var(--ink2)}
+.step p b{color:var(--ink)}
+details.ven{margin-top:16px;border:1px solid var(--line);border-radius:14px;background:var(--srf);overflow:hidden}
+details.ven summary{padding:13px 16px;font-size:13px;font-weight:700;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;color:var(--ink2)}
+details.ven summary::-webkit-details-marker{display:none}
+details.ven summary .ic{transition:transform .25s;color:var(--cyan)}
+details.ven[open] summary .ic{transform:rotate(180deg)}
+.vengrid{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;padding:4px 16px 16px;font-size:12.5px}
+.vengrid div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:5px 0;color:var(--ink2)}
+.vengrid code{font-family:var(--f-m);color:var(--cyan);font-size:11.5px}
+.hwtool{background:var(--srf);border:1px solid var(--line2);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;position:sticky;top:86px}
+.hw-bar{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid var(--line);background:var(--srf2)}
+.hw-bar i{width:10px;height:10px;border-radius:50%}
+.hw-bar i:nth-child(1){background:var(--red)}.hw-bar i:nth-child(2){background:var(--amber)}.hw-bar i:nth-child(3){background:var(--acid)}
+.hw-bar span{font-family:var(--f-m);font-size:11.5px;color:var(--ink3);margin-left:6px}
+.hw-body{padding:18px}
+.hw-body label{font-size:12.5px;font-weight:800;color:var(--ink2);display:block;margin-bottom:8px}
+#hwidInput{width:100%;background:var(--bg2);border:1px solid var(--line2);border-radius:12px;padding:13px 14px;font-family:var(--f-m);font-size:13px;outline:none;resize:vertical;min-height:54px;transition:var(--tr);color:var(--acid)}
+#hwidInput:focus{border-color:var(--acid);box-shadow:0 0 0 3px color-mix(in srgb,var(--acid) 18%,transparent)}
+#hwidInput::placeholder{color:var(--ink3)}
+.hw-meta{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0;min-height:28px;align-items:center}
+.hw-chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-m);font-size:11px;padding:5px 10px;border-radius:8px;border:1px solid var(--line2);color:var(--ink2);background:var(--srf2)}
+.hw-chip.hit{color:var(--acid);border-color:color-mix(in srgb,var(--acid) 45%,transparent);background:color-mix(in srgb,var(--acid) 8%,transparent)}
+.hw-chip.type{color:var(--cyan);border-color:color-mix(in srgb,var(--cyan) 45%,transparent)}
+.hw-hint{font-size:12px;color:var(--ink3)}
+.hw-hint.warn{color:var(--warn)}
+.hw-hint.ok{color:var(--ok)}
+.hw-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:6px}
+.hw-actions .btn{justify-content:center}
+.hw-ex{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+.hw-ex .lbl{font-size:11.5px;font-weight:800;color:var(--ink3);margin-bottom:8px;letter-spacing:.06em;text-transform:uppercase}
+.hw-ex .row{display:flex;flex-wrap:wrap;gap:7px}
+.exchip{font-family:var(--f-m);font-size:11px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);color:var(--ink2);transition:var(--tr)}
+.exchip:hover{color:var(--cyan);border-color:var(--cyan)}
+.hw-foot{padding:12px 18px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink3);display:flex;gap:8px;align-items:center}
+.hw-foot .ic{width:14px;height:14px;color:var(--info)}
+/* ---------- tools ---------- */
+.toolsgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tool{display:flex;flex-direction:column;gap:10px;background:linear-gradient(160deg,var(--srf2),var(--srf));border:1px solid var(--line);border-radius:var(--r);padding:20px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.tool:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--h) 50%,var(--line));box-shadow:0 18px 40px -22px color-mix(in srgb,var(--h) 55%,transparent)}
+.tool .thead{display:flex;align-items:center;gap:12px}
+.tool .mt{width:42px;height:42px;font-size:13px}
+.tool h3{font-size:15.5px;font-weight:800}
+.tool p{font-size:13px;color:var(--ink2);flex:1}
+.tbadge{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:99px;letter-spacing:.03em}
+.tbadge .ic{width:11px;height:11px}
+.tb-ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent);border:1px solid color-mix(in srgb,var(--ok) 30%,transparent)}
+.tb-warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent)}
+.tb-auto{color:var(--info);background:color-mix(in srgb,var(--info) 12%,transparent);border:1px solid color-mix(in srgb,var(--info) 30%,transparent)}
+.tool .trow{display:flex;gap:8px;flex-wrap:wrap}
+/* ---------- guide ---------- */
+.guidewrap{max-width:860px}
+details.acc{border:1px solid var(--line);border-radius:16px;background:var(--srf);margin-bottom:12px;overflow:hidden;transition:border-color .25s}
+details.acc[open]{border-color:var(--line2)}
+details.acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:17px 20px;font-weight:800;font-size:15px}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary .qn{font-family:var(--f-m);font-size:11px;color:var(--magenta);border:1px solid color-mix(in srgb,var(--magenta) 40%,transparent);background:color-mix(in srgb,var(--magenta) 8%,transparent);padding:4px 8px;border-radius:8px;flex:none}
+details.acc summary .ic{margin-left:auto;color:var(--ink3);transition:transform .3s}
+details.acc[open] summary .ic{transform:rotate(180deg);color:var(--cyan)}
+.acc-body{padding:2px 20px 20px 20px;color:var(--ink2);font-size:14px;animation:accin .35s ease}
+@keyframes accin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.acc-body ol,.acc-body ul{padding-left:20px;display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.acc-body b{color:var(--ink)}
+.acc-body li::marker{color:var(--cyan);font-weight:700}
+.safety{display:flex;gap:14px;border:1px solid color-mix(in srgb,var(--amber) 40%,transparent);border-left:4px solid var(--amber);background:color-mix(in srgb,var(--amber) 7%,var(--srf));border-radius:14px;padding:16px 18px;margin-top:20px;font-size:13.5px;color:var(--ink2)}
+.safety .ic{color:var(--amber);width:22px;height:22px;flex:none;margin-top:2px}
+.safety b{color:var(--ink)}
+/* ---------- footer ---------- */
+footer{margin-top:90px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--srf) 60%,transparent)}
+.fwrap{max-width:1240px;margin:0 auto;padding:36px 24px 30px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px}
+.fwrap p{font-size:12.5px;color:var(--ink3);margin-top:10px;max-width:380px}
+.fcol b{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);display:block;margin-bottom:12px}
+.fcol a{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ink3);padding:4px 0;transition:var(--tr)}
+.fcol a:hover{color:var(--cyan)}
+.fcol a .ic{width:13px;height:13px}
+.fbottom{max-width:1240px;margin:0 auto;padding:16px 24px 26px;display:flex;align-items:center;gap:14px;border-top:1px solid var(--line);font-family:var(--f-m);font-size:11px;color:var(--ink3)}
+.fbottom button{margin-left:auto}
+/* ---------- drawer ---------- */
+.scrim{position:fixed;inset:0;background:var(--scrim);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .3s;z-index:80}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(480px,100vw);background:var(--bg2);border-left:1px solid var(--line2);z-index:90;transform:translateX(102%);visibility:hidden;transition:transform .38s cubic-bezier(.2,.8,.2,1),visibility 0s linear .38s;display:flex;flex-direction:column;box-shadow:-30px 0 80px -30px rgba(0,0,0,.6)}
+.drawer.open{transform:none;visibility:visible;transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+.dhead{padding:22px 22px 18px;border-bottom:1px solid var(--line);background:linear-gradient(150deg,color-mix(in srgb,var(--h) 14%,var(--srf)),var(--srf));position:relative}
+.dhead .x{position:absolute;top:16px;right:16px}
+.dhead .row{display:flex;gap:14px;align-items:center;padding-right:44px}
+.dhead .mt{width:54px;height:54px;font-size:17px}
+.dhead h3{font-family:var(--f-d);font-size:19px;font-weight:700;line-height:1.25}
+.dhead .dsub{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
+.dbody{flex:1;overflow-y:auto;padding:20px 22px}
+.dbody h4{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+.dbody h4:first-child{margin-top:0}
+.dbody h4 .ic{width:13px;height:13px;color:var(--cyan)}
+.dnote{font-size:13.5px;color:var(--ink2)}
+.lrow{display:flex;align-items:center;gap:11px;background:var(--srf);border:1px solid var(--line);border-radius:13px;padding:11px 12px;margin-bottom:8px;transition:border-color .2s}
+.lrow:hover{border-color:color-mix(in srgb,var(--h) 45%,var(--line))}
+.lrow .lic{width:34px;height:34px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--h);background:color-mix(in srgb,var(--h) 10%,transparent);border:1px solid color-mix(in srgb,var(--h) 28%,transparent)}
+.lrow .lic .ic{width:15px;height:15px}
+.lrow .lm{flex:1;min-width:0}
+.lrow .lm b{font-size:13px;display:block;line-height:1.3}
+.lrow .lm span{font-family:var(--f-m);font-size:10.5px;color:var(--ink3);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrow .iconbtn{width:32px;height:32px;border-radius:9px}
+.lrow .iconbtn .ic{width:14px;height:14px}
+.tips{list-style:none;display:flex;flex-direction:column;gap:9px}
+.tips li{display:flex;gap:10px;font-size:13px;color:var(--ink2)}
+.tips .ic{width:15px;height:15px;color:var(--acid);flex:none;margin-top:3px}
+.dmeta{display:flex;flex-wrap:wrap;gap:6px}
+.dfoot{padding:16px 22px;border-top:1px solid var(--line);background:var(--srf);display:flex;flex-direction:column;gap:9px}
+.dfoot .main-row{display:flex;gap:9px}
+.dfoot .main-row .btn.prime{flex:1;justify-content:center;background:linear-gradient(120deg,color-mix(in srgb,var(--h) 30%,var(--srf3)),color-mix(in srgb,var(--h) 14%,var(--srf)));border-color:color-mix(in srgb,var(--h) 60%,transparent);color:color-mix(in srgb,var(--h) 82%,#fff);box-shadow:0 10px 24px -12px color-mix(in srgb,var(--h) 70%,transparent)}
+[data-theme="light"] .dfoot .main-row .btn.prime{background:color-mix(in srgb,var(--h) 14%,#fff);color:color-mix(in srgb,var(--h) 55%,#000)}
+.dfoot .sub-row{display:flex;gap:9px;flex-wrap:wrap}
+.dfoot .sub-row .btn{flex:1;justify-content:center}
+/* ---------- modal ---------- */
+.mscrim{position:fixed;inset:0;background:var(--scrim);backdrop-filter:blur(4px);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+.mscrim.open{display:flex}
+.modal{width:min(560px,100%);max-height:calc(100vh - 40px);overflow-y:auto;background:var(--bg2);border:1px solid var(--line2);border-radius:20px;box-shadow:var(--shadow);animation:modin .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes modin{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+.mhead{display:flex;align-items:center;gap:12px;padding:20px 22px;border-bottom:1px solid var(--line)}
+.mhead .ic{color:var(--violet);width:22px;height:22px}
+.mhead h3{font-family:var(--f-d);font-size:16px;font-weight:700;flex:1}
+.mbody{padding:20px 22px}
+.frow{margin-bottom:15px}
+.frow label{display:block;font-size:12px;font-weight:800;color:var(--ink2);margin-bottom:6px}
+.frow label em{color:var(--bad);font-style:normal}
+.frow input[type=text],.frow select,.frow textarea{width:100%;background:var(--srf);border:1px solid var(--line2);border-radius:11px;padding:11px 13px;font-size:14px;outline:none;transition:var(--tr)}
+.frow textarea{resize:vertical;min-height:70px}
+.frow input:focus,.frow select:focus,.frow textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 16%,transparent)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.wchecks{display:flex;gap:8px;flex-wrap:wrap}
+.wcheck{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--ink2);transition:var(--tr)}
+.wcheck input{accent-color:var(--blue)}
+.wcheck:has(input:checked){border-color:var(--blue);color:var(--ink);background:color-mix(in srgb,var(--blue) 10%,transparent)}
+.ferr{display:none;font-size:12.5px;color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent);border:1px solid color-mix(in srgb,var(--bad) 35%,transparent);border-radius:10px;padding:9px 12px;margin-bottom:14px}
+.ferr.show{display:block}
+.mfoot{display:flex;gap:10px;justify-content:flex-end;padding:0 22px 22px}
+/* ---------- bulk bar ---------- */
+.bulkbar{position:fixed;left:50%;bottom:22px;transform:translate(-50%,90px);z-index:60;display:flex;align-items:center;gap:10px;background:var(--srf3);border:1px solid var(--line2);border-radius:16px;padding:10px 14px;box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s linear .35s;visibility:hidden;max-width:calc(100vw - 24px);flex-wrap:wrap}
+.bulkbar.open{transform:translate(-50%,0);visibility:visible;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.bulkbar b{font-family:var(--f-m);font-size:12.5px;color:var(--cyan);white-space:nowrap}
+/* ---------- toasts ---------- */
+.toasts{position:fixed;right:20px;bottom:20px;z-index:120;display:flex;flex-direction:column;gap:10px;max-width:min(380px,calc(100vw - 32px))}
+.toast{position:relative;display:flex;align-items:center;gap:11px;background:var(--srf3);border:1px solid var(--line2);border-radius:14px;padding:13px 15px;box-shadow:var(--shadow);overflow:hidden;opacity:0;transform:translateX(30px);transition:opacity .3s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.toast.in{opacity:1;transform:none}
+.toast.out{opacity:0;transform:translateX(30px)}
+.toast .ic{width:18px;height:18px;flex:none}
+.toast.success .ic{color:var(--ok)}.toast.info .ic{color:var(--info)}.toast.warn .ic{color:var(--warn)}.toast.danger .ic{color:var(--bad)}
+.toast span{font-size:13px;font-weight:600;flex:1}
+.toast .tact{font-size:12.5px;font-weight:800;color:var(--cyan);padding:5px 10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--cyan) 40%,transparent);white-space:nowrap}
+.toast .tact:hover{background:color-mix(in srgb,var(--cyan) 12%,transparent)}
+.toast .tprog{position:absolute;left:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--blue));width:100%;transform-origin:left;animation:tprog linear forwards}
+@keyframes tprog{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+/* ---------- light theme fixes ---------- */
+[data-theme="light"] .mt{color:color-mix(in srgb,var(--h) 62%,#000)}
+[data-theme="light"] .cat-chip{color:color-mix(in srgb,var(--h) 58%,#000)}
+[data-theme="light"] .cchip .ic{color:color-mix(in srgb,var(--h,var(--cyan)) 70%,#000)}
+[data-theme="light"] .lrow .lic{color:color-mix(in srgb,var(--h) 62%,#000)}
+[data-theme="light"] #hwidInput{color:var(--ink)}
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .toolsgrid{grid-template-columns:repeat(2,1fr)}
+  .hero{grid-template-columns:1fr;gap:30px;padding-top:110px}
+  .devman{max-width:520px}
+  .hwid-wrap{grid-template-columns:1fr}
+  .hwtool{position:static}
+}
+@media (max-width:860px){
+  nav.main{display:none}
+  #burger{display:inline-flex}
+  .hacts .btn span{display:none}
+  .hacts .btn{padding:10px 12px}
+  .fwrap{grid-template-columns:1fr 1fr}
+  .stats{flex-wrap:wrap}
+  .stat{flex:1 1 45%;border-bottom:1px solid var(--line)}
+  .stat:nth-child(2){border-right:none}
+  .stat:nth-child(3),.stat:nth-child(4){border-bottom:none}
+}
+@media (max-width:640px){
+  main{padding:0 16px}
+  .hwrap{padding:0 16px}
+  .grid{grid-template-columns:1fr}
+  .grid.list .card{flex-direction:column;align-items:stretch}
+  .grid.list .card-top{flex:auto}
+  .grid.list .card-sub{display:block}
+  .grid.list .card-foot{display:flex}
+  .grid.selecting.list .card-foot{display:none}
+  .toolsgrid{grid-template-columns:1fr}
+  .hw-actions{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr}
+  .fwrap{grid-template-columns:1fr}
+  .toasts{right:12px;left:12px;bottom:12px;max-width:none}
+  .bulkbar{bottom:12px}
+  .bigsearch kbd{display:none}
+  .cathead .acts{width:100%}
+  .cathead .acts .btn{flex:1;justify-content:center}
+  .vengrid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <i class="g1"></i><i class="g2"></i><i class="g3"></i>
+  <svg class="circuit" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" viewBox="0 0 1200 800">
+    <g stroke="#3d7bff" stroke-opacity=".10" fill="none" stroke-width="1">
+      <path d="M0 120h240l40 40h300M1200 200h-260l-60 60H700M100 800V560l60-60h240M1100 800V620l-80-80H820M0 420h180l50-50v-90M1200 480h-200l-40 40v120"/>
+    </g>
+    <g fill="#2bd9ff" fill-opacity=".18">
+      <circle cx="580" cy="160" r="3"/><circle cx="700" cy="260" r="3"/><circle cx="400" cy="500" r="3"/><circle cx="820" cy="540" r="3"/><circle cx="230" cy="280" r="3"/><circle cx="960" cy="640" r="3"/>
+    </g>
+  </svg>
+  <div class="grain"></div>
+</div>
+
+<header>
+  <div class="hwrap">
+    <a class="logo" href="#top" id="logoLink"><span data-ic="logo"></span>дрова<b>.база</b></a>
+    <nav class="main" id="mainNav">
+      <a href="#catalog" data-spy="catalog">Каталог</a>
+      <a href="#hwid" data-spy="hwid">Поиск по ID</a>
+      <a href="#tools" data-spy="tools">Утилиты</a>
+      <a href="#guide" data-spy="guide">Инструкция</a>
+    </nav>
+    <div class="hacts">
+      <button class="iconbtn" id="themeBtn" title="Сменить тему" aria-label="Сменить тему"></button>
+      <button class="btn prime" id="addBtn"><span data-ic="plus"></span><span>Добавить бренд</span></button>
+      <button class="iconbtn" id="burger" aria-label="Меню"><span data-ic="menu"></span></button>
+    </div>
+  </div>
+  <div class="mmenu" id="mobileMenu">
+    <a href="#catalog">Каталог производителей</a>
+    <a href="#hwid">Поиск по ID оборудования</a>
+    <a href="#tools">Утилиты автообновления</a>
+    <a href="#guide">Инструкция</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-l">
+      <span class="tagchip"><span class="dot"></span>только официальные источники · Windows 7–11</span>
+      <h1>Драйверы для Windows — <span class="grad">с сайтов производителей</span></h1>
+      <p class="sub">Один каталог вместо десяти вкладок: <b>Chuwi</b>, <b>ARDOR GAMING</b>, <b>ASUS</b>, Maibenben, Thunderobot, Machenike и ещё два десятка брендов — включая те, у которых драйверы вечно не найти.</p>
+      <div class="bigsearch">
+        <span data-ic="search"></span>
+        <input id="heroSearch" type="text" placeholder="Бренд или модель: чуви, аргон геймер, asus, x558…" autocomplete="off">
+        <kbd>/</kbd>
+      </div>
+      <div class="poprow" id="heroChips"><span class="lbl">Часто ищут:</span></div>
+    </div>
+    <div class="devman" aria-hidden="true">
+      <div class="dm-bar"><i></i><i></i><i></i><span>DESKTOP-DRV · Диспетчер устройств</span></div>
+      <div class="dm-body">
+        <div class="dm-group"><span data-ic="chev"></span>Видеоадаптеры</div>
+        <div class="dm-row"><span class="st" data-ic="check"></span>NVIDIA GeForce RTX 4060 Laptop GPU</div>
+        <div class="dm-group"><span data-ic="chev"></span>Сетевые адаптеры</div>
+        <div class="dm-row"><span class="st" data-ic="check"></span>Realtek PCIe GbE Family Controller</div>
+        <div class="dm-group"><span data-ic="chev"></span>Другие устройства</div>
+        <div class="dm-row bad"><span class="st" data-ic="warn"></span>Неизвестное PCI-устройство</div>
+        <div class="dm-id">PCI\VEN_168C&amp;DEV_0042 · драйвер не установлен</div>
+      </div>
+      <div class="dm-cta"><button class="btn acid sm" id="devmanBtn" style="width:100%;justify-content:center"><span data-ic="zap"></span>Подобрать драйвер по ID</button></div>
+      <div class="dm-foot"><span data-ic="warn"></span>1 устройство без драйвера — знакомо?</div>
+    </div>
+  </section>
+
+  <div class="stats rv">
+    <div class="stat"><b id="stBrands">0</b><span>производителей в каталоге</span></div>
+    <div class="stat"><b id="stLinks">0</b><span>проверенных ссылок</span></div>
+    <div class="stat"><b>6</b><span>утилит автообновления</span></div>
+    <div class="stat"><b style="font-size:17px;line-height:32px">10.12.2026</b><span>последняя проверка ссылок</span></div>
+  </div>
+
+  <section id="catalog">
+    <div class="shead rv">
+      <div class="cathead">
+        <div>
+          <div class="eyebrow">каталог производителей</div>
+          <h2>Найдите свой бренд</h2>
+          <div class="cnt" id="catCount"></div>
+        </div>
+        <div class="acts">
+          <button class="btn ghost" id="selectBtn"><span data-ic="select"></span>Выбрать</button>
+          <button class="btn ghost" id="saveViewBtn"><span data-ic="bookmark"></span>Сохранить вид</button>
+        </div>
+      </div>
+    </div>
+    <div class="toolbar rv">
+      <div class="tsearch"><span data-ic="search"></span><input id="catSearch" type="text" placeholder="Поиск: бренд, модель, алиас…" autocomplete="off"></div>
+      <select class="sel" id="winSel" title="Версия Windows">
+        <option value="any">Любая Windows</option><option value="11">Windows 11</option><option value="10">Windows 10</option><option value="8.1">Windows 8.1</option><option value="7">Windows 7</option>
+      </select>
+      <select class="sel" id="sortSel" title="Сортировка">
+        <option value="pop">По популярности</option><option value="name">По алфавиту</option><option value="new">Сначала свежие</option>
+      </select>
+      <div class="vtoggle">
+        <button id="viewGrid" title="Плитка"><span data-ic="grid"></span></button>
+        <button id="viewList" title="Список"><span data-ic="rows"></span></button>
+      </div>
+      <button class="btn ghost sm dis" id="resetBtn"><span data-ic="refresh"></span>Сброс</button>
+    </div>
+    <div class="catchips thin-scroll rv" id="catChips"></div>
+    <div class="viewsrow rv">
+      <span class="lbl"><span data-ic="bookmark"></span>Виды:</span>
+      <span id="viewsRow" style="display:contents"></span>
+      <span class="vform" id="viewForm">
+        <input id="viewName" type="text" placeholder="Название вида…" maxlength="30">
+        <button class="btn sm prime" id="viewSave">Сохранить</button>
+        <button class="btn sm ghost" id="viewCancel">Отмена</button>
+      </span>
+    </div>
+    <div class="favblock rv" id="favBlock" hidden>
+      <div class="fhead"><span data-ic="star"></span>Избранное<small>перетащите карточки, чтобы изменить порядок</small></div>
+      <div class="favstrip thin-scroll" id="favStrip"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="hwid">
+    <div class="shead rv">
+      <div class="eyebrow" style="color:var(--acid)">поиск по id оборудования</div>
+      <h2>Бренда нет в списке? Ищите по «железу»</h2>
+      <p>Каждое устройство Windows имеет уникальный код VEN/DEV. По нему драйвер находится даже для безымянных ноутбуков с маркетплейсов.</p>
+    </div>
+    <div class="hwid-wrap">
+      <div class="rv">
+        <div class="steps">
+          <div class="step"><b class="num">01</b><p>Нажмите <kbd>Win</kbd>+<kbd>X</kbd> и откройте <b>Диспетчер устройств</b>. Устройства без драйвера помечены жёлтым восклицательным знаком.</p></div>
+          <div class="step"><b class="num">02</b><p>Правый клик по устройству → <b>Свойства</b> → вкладка <b>Сведения</b> → в списке выберите свойство <b>«ИД оборудования»</b>.</p></div>
+          <div class="step"><b class="num">03</b><p>Скопируйте первую строку (правый клик → Копировать) и вставьте в поле справа — сервис соберёт ссылки на поиск драйвера.</p></div>
+        </div>
+        <details class="ven">
+          <summary><span data-ic="chev"></span>Частые коды производителей</summary>
+          <div class="vengrid">
+            <div><code>VEN_8086</code><span>Intel</span></div>
+            <div><code>VEN_10DE</code><span>NVIDIA</span></div>
+            <div><code>VEN_1002 / 1022</code><span>AMD</span></div>
+            <div><code>VEN_10EC</code><span>Realtek</span></div>
+            <div><code>VEN_14E4</code><span>Broadcom</span></div>
+            <div><code>VEN_168C</code><span>Qualcomm Atheros</span></div>
+            <div><code>VID_0BDA</code><span>Realtek (USB)</span></div>
+            <div><code>VID_8087</code><span>Intel Bluetooth (USB)</span></div>
+          </div>
+        </details>
+      </div>
+      <div class="hwtool rv">
+        <div class="hw-bar"><i></i><i></i><i></i><span>hwid_lookup.exe — подбор драйвера</span></div>
+        <div class="hw-body">
+          <label for="hwidInput">Вставьте ИД оборудования</label>
+          <textarea id="hwidInput" rows="2" spellcheck="false" placeholder="PCI\VEN_10DE&amp;DEV_1C82…"></textarea>
+          <div class="hw-meta" id="hwidMeta"></div>
+          <div class="hw-actions">
+            <a class="btn prime dis" id="hwidCatalog" target="_blank" rel="noopener noreferrer"><span data-ic="download"></span>Update Catalog</a>
+            <a class="btn dis" id="hwidDevid" target="_blank" rel="noopener noreferrer"><span data-ic="cpu"></span>DEVID.info</a>
+            <a class="btn dis" id="hwidGoogle" target="_blank" rel="noopener noreferrer"><span data-ic="search"></span>Google</a>
+            <button class="btn ghost" id="hwidCopy"><span data-ic="copy"></span>Копировать ID</button>
+          </div>
+          <div class="hw-ex">
+            <div class="lbl">Примеры — нажмите, чтобы подставить</div>
+            <div class="row" id="hwidExamples"></div>
+          </div>
+        </div>
+        <div class="hw-foot"><span data-ic="info"></span>Microsoft Update Catalog — официальный архив сертифицированных драйверов. Файлы .cab распакуйте и ставьте через диспетчер устройств.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools">
+    <div class="shead rv">
+      <div class="eyebrow" style="color:var(--amber)">автоопределение и драйвер-паки</div>
+      <h2>Автоопределение и драйвер-паки</h2>
+      <p>Когда лень искать вручную или сеть не работает после переустановки Windows. Честные плюсы и минусы каждого инструмента.</p>
+    </div>
+    <div class="toolsgrid" id="toolsGrid"></div>
+  </section>
+
+  <section id="guide">
+    <div class="shead rv">
+      <div class="eyebrow" style="color:var(--magenta)">короткая инструкция</div>
+      <h2>Как ставить драйверы правильно</h2>
+    </div>
+    <div class="guidewrap rv" id="guideList"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="fwrap">
+    <div>
+      <a class="logo" href="#top"><span data-ic="logo"></span>дрова<b>.база</b></a>
+      <p>Каталог-навигатор по официальным страницам загрузки производителей. Мы не храним файлы — все ссылки ведут на сайты вендоров, Microsoft и проверенные open-source проекты. Скачивайте драйверы только из официальных источников.</p>
+    </div>
+    <div class="fcol">
+      <b>Разделы</b>
+      <a href="#catalog"><span data-ic="right"></span>Каталог производителей</a>
+      <a href="#hwid"><span data-ic="right"></span>Поиск по ID оборудования</a>
+      <a href="#tools"><span data-ic="right"></span>Утилиты автообновления</a>
+      <a href="#guide"><span data-ic="right"></span>Инструкция</a>
+    </div>
+    <div class="fcol">
+      <b>Полезные архивы</b>
+      <a href="https://www.catalog.update.microsoft.com/" target="_blank" rel="noopener noreferrer"><span data-ic="ext"></span>Microsoft Update Catalog</a>
+      <a href="https://devid.info/" target="_blank" rel="noopener noreferrer"><span data-ic="ext"></span>DEVID.info — база устройств</a>
+      <a href="https://www.station-drivers.com/" target="_blank" rel="noopener noreferrer"><span data-ic="ext"></span>Station-Drivers — свежие версии</a>
+      <a href="https://www.snappy-driver-installer.org/" target="_blank" rel="noopener noreferrer"><span data-ic="ext"></span>SDI Origin — офлайн-паки</a>
+    </div>
+  </div>
+  <div class="fbottom">
+    <span>дрова.база · проверено 10.12.2026 · сделано для тех, кто переустанавливает винду по ночам</span>
+    <button class="iconbtn" id="toTop" title="Наверх"><span data-ic="up"></span></button>
+  </div>
+</footer>
+
+<div class="bulkbar" id="bulkBar">
+  <b id="bulkCount">0 выбрано</b>
+  <button class="btn sm" id="bulkFav"><span data-ic="star"></span>В избранное</button>
+  <button class="btn sm danger" id="bulkDel"><span data-ic="trash"></span>Удалить</button>
+  <button class="btn sm ghost" id="bulkClear">Отмена</button>
+</div>
+
+<div class="scrim" id="drawerScrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Карточка производителя"></aside>
+
+<div class="mscrim" id="modalScrim">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="mhead"><span data-ic="plus"></span><h3 id="modalTitle">Добавить производителя</h3><button class="iconbtn" id="modalX"><span data-ic="x"></span></button></div>
+    <form id="brandForm" novalidate>
+      <div class="mbody">
+        <div class="ferr" id="fErr"></div>
+        <div class="frow"><label>Название бренда <em>*</em></label><input type="text" id="fName" maxlength="40" placeholder="Например: Ninkear или Osio"></div>
+        <div class="fgrid">
+          <div class="frow"><label>Категория</label><select id="fCat"></select></div>
+          <div class="frow"><label>Версии Windows</label><div class="wchecks" id="fWins"></div></div>
+        </div>
+        <div class="frow"><label>Ссылка на страницу драйверов <em>*</em></label><input type="text" id="fUrl" placeholder="https://…/drivers"></div>
+        <div class="frow"><label>Основной сайт (необязательно)</label><input type="text" id="fSite" placeholder="https://…"></div>
+        <div class="frow"><label>Заметка</label><textarea id="fNote" maxlength="240" placeholder="Где именно лежат файлы, как искать по модели, нюансы…"></textarea></div>
+      </div>
+      <div class="mfoot">
+        <button type="button" class="btn ghost" id="modalCancel">Отмена</button>
+        <button type="submit" class="btn prime" id="modalSave"><span data-ic="check"></span>Сохранить</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+<noscript><div style="padding:100px 24px;text-align:center;font-family:sans-serif">Для работы каталога включите JavaScript.</div></noscript>
+
+<script>
+'use strict';
+/* ============ helpers ============ */
+const $=s=>document.querySelector(s);
+const $$=s=>Array.from(document.querySelectorAll(s));
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const ICONS={
+logo:'<rect x="5" y="5" width="14" height="14" rx="3"/><path class="fil" d="M13 8l-4 5h3l-1.5 4 4.5-5.5h-3z"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/>',
+star:'<path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/>',
+ext:'<path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M19 14v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/>',
+copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
+check:'<path d="m4.5 12.5 5 5 10-11"/>',
+shield:'<path d="M12 3l7 3v5.5c0 4.4-3 7.6-7 9.5-4-1.9-7-5.1-7-9.5V6z"/><path d="m9 11.5 2.2 2.2L15.5 9"/>',
+warn:'<path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.2"/><path d="M12 17.2v.2"/>',
+x:'<path d="M6 6l12 12M18 6 6 18"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+trash:'<path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6.5 7l1 13h9l1-13"/>',
+edit:'<path d="M4 20h4L20 8l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+grip:'<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="2.6"/>',
+chev:'<path d="m6 9 6 6 6-6"/>',
+laptop:'<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>',
+globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.3 3.9 5.1 3.9 8.5s-1.3 6.2-3.9 8.5c-2.6-2.3-3.9-5.1-3.9-8.5s1.3-6.2 3.9-8.5z"/>',
+flag:'<path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/>',
+cpu:'<rect x="7" y="7" width="10" height="10" rx="1.5"/><rect x="10.2" y="10.2" width="3.6" height="3.6"/><path d="M9 4v3M15 4v3M9 17v3M15 17v3M4 9h3M4 15h3M17 9h3M17 15h3"/>',
+gpu:'<rect x="3" y="7" width="17" height="10" rx="1.5"/><circle cx="9" cy="12" r="2.6"/><circle cx="15.5" cy="12" r="1.6"/><path d="M5 17v3M9 17v3"/>',
+mouse:'<rect x="8" y="3.5" width="8" height="17" rx="4"/><path d="M12 7v3"/>',
+grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+rows:'<rect x="4" y="5" width="16" height="5" rx="1.5"/><rect x="4" y="14" width="16" height="5" rx="1.5"/>',
+bookmark:'<path d="M7 4h10v16l-5-3.5L7 20z"/>',
+undo:'<path d="M4 10h11a5 5 0 0 1 0 10h-4"/><path d="m8 6-4 4 4 4"/>',
+moon:'<path d="M20 13.5A8 8 0 0 1 10.5 4 8 8 0 1 0 20 13.5z"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/>',
+link:'<path d="M10 14a4.5 4.5 0 0 0 6.4.4l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.5 1.5"/><path d="M14 10a4.5 4.5 0 0 0-6.4-.4l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.5-1.5"/>',
+download:'<path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M4.5 20h15"/>',
+info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><path d="M12 7.8v.2"/>',
+book:'<path d="M12 6c-1.8-1.6-4.4-2-8-2v14c3.6 0 6.2.4 8 2 1.8-1.6 4.4-2 8-2V4c-3.6 0-6.2.4-8 2z"/><path d="M12 6v14"/>',
+menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+up:'<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>',
+left:'<path d="m14 6-6 6 6 6"/>',
+right:'<path d="m10 6 6 6-6 6"/>',
+refresh:'<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/>',
+select:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 5-5.5"/>',
+zap:'<path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/>',
+spark:'<path d="M12 3l1.9 5.6 5.6 1.4-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>'
+};
+const ic=(n,cls)=>'<svg class="ic '+(cls||'')+'" viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[n]||'')+'</svg>';
+/* ============ pure logic ============ */
+const VEN_PCI={'10DE':'NVIDIA','1002':'AMD / ATI','1022':'AMD','8086':'Intel','10EC':'Realtek','14E4':'Broadcom','168C':'Qualcomm Atheros','1969':'Atheros','1B21':'ASMedia','11AB':'Marvell','1043':'ASUS','1462':'MSI','1849':'ASRock','1458':'Gigabyte','1106':'VIA','1102':'Creative','15AD':'VMware','80EE':'VirtualBox','1B36':'QEMU / Red Hat','1AF4':'VirtIO'};
+const VEN_USB={'0BDA':'Realtek','8087':'Intel (Bluetooth)','046D':'Logitech','1532':'Razer','045E':'Microsoft','0B05':'ASUS','1A86':'QinHeng (CH340)','0CF3':'Qualcomm Atheros','0A12':'CSR Bluetooth','0E8D':'MediaTek','13D3':'IMC Networks','17EF':'Lenovo','413C':'Dell','03F0':'HP'};
+function norm(s){return String(s||'').toLowerCase().replace(/ё/g,'е').trim()}
+function hayOf(e){return norm([e.name,(e.aliases||[]).join(' '),e.note,e.cat].join(' '))}
+function filterEntries(list,q,cat,win,sort){
+  const tokens=norm(q).split(/\s+/).filter(Boolean);
+  let out=list.filter(e=>{
+    if(cat!=='all'&&e.cat!==cat)return false;
+    if(win!=='any'&&!(e.win||[]).includes(win))return false;
+    if(tokens.length){const h=hayOf(e);if(!tokens.every(t=>h.includes(t)))return false}
+    return true;
+  });
+  if(sort==='name')out.sort((a,b)=>a.name.localeCompare(b.name,'ru'));
+  else if(sort==='new')out.sort((a,b)=>String(b.updated).localeCompare(String(a.updated)));
+  else out.sort((a,b)=>(b.pop||0)-(a.pop||0)||a.name.localeCompare(b.name,'ru'));
+  return out;
+}
+function parseHWID(raw){
+  const s=String(raw||'').trim().toUpperCase();
+  if(!s)return{ok:false,empty:true};
+  const m=s.match(/(VEN|VID)_([0-9A-F]{4})&(DEV|PID)_([0-9A-F]{4})/);
+  if(!m)return{ok:false,empty:false,raw:s};
+  const type=(s.split('\\')[0]||'PCI').replace(/[^A-Z]/g,'')||'PCI';
+  const vkey=m[1],v=m[2],dkey=m[3],d=m[4];
+  const vendor=(vkey==='VEN'?VEN_PCI:VEN_USB)[v]||null;
+  const q=vkey+'_'+v+'&'+dkey+'_'+d;
+  return{ok:true,type:type,vkey:vkey,v:v,dkey:dkey,d:d,vendor:vendor,q:q,
+    urls:{
+      catalog:'https://www.catalog.update.microsoft.com/Search.aspx?q='+encodeURIComponent(q),
+      devid:'https://devid.info/search?text='+encodeURIComponent(q),
+      google:'https://www.google.com/search?q='+encodeURIComponent(q+' драйвер скачать windows')
+    }};
+}
+function domainOf(u){try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}}
+function fmtDate(iso){const p=String(iso||'').split('-');return p.length===3?p[2]+'.'+p[1]+'.'+p[0]:iso}
+/* ============ data ============ */
+const CATS={
+laptop:{label:'Ноутбуки и ПК',icon:'laptop',hue:'#3d7bff'},
+chinese:{label:'Китайские бренды',icon:'globe',hue:'#ff5edb'},
+russian:{label:'Российские бренды',icon:'flag',hue:'#ff9e2c'},
+mb:{label:'Платы и чипы',icon:'cpu',hue:'#2bd9ff'},
+gpu:{label:'Видеокарты',icon:'gpu',hue:'#9be83e'},
+periph:{label:'Периферия',icon:'mouse',hue:'#8f7bff'}
+};
+const DATA=[
+{id:'asus',name:'ASUS',cat:'laptop',hue:'#4d8dff',mono:'AS',aliases:['асус','rog','tuf','vivobook','zenbook','вивобук','зенбук'],url:'https://www.asus.com/support/download-center/',links:[{t:'Download Center — драйверы и BIOS',u:'https://www.asus.com/support/download-center/'},{t:'Центр поддержки ASUS (RU)',u:'https://www.asus.com/ru/support/'},{t:'ROG Download Center',u:'https://rog.asus.com/support/download-center/'}],win:['11','10','8.1','7'],pop:100,updated:'2026-12-02',note:'Download Center: введите модель или серийный номер — драйверы, BIOS и утилиты для ноутбуков, плат и роутеров.',tips:['Серийный номер: наклейка на днище или Win+R → msinfo32.','Для ROG/TUF есть отдельный Download Center.','MyASUS из Microsoft Store обновляет драйверы автоматически.']},
+{id:'acer',name:'Acer',cat:'laptop',hue:'#8fe83e',mono:'AC',aliases:['асер','nitro','predator','aspire','swift'],url:'https://www.acer.com/us-en/support/drivers-and-manuals',links:[{t:'Drivers and Manuals — по SNID',u:'https://www.acer.com/us-en/support/drivers-and-manuals'},{t:'Acer Community — гайд по драйверам',u:'https://community.acer.com/en/en/kb/articles/117-downloading-and-installing-drivers-for-acer-products'}],win:['11','10','8.1','7'],pop:92,updated:'2026-11-18',note:'Поиск по серийному номеру, SNID или модели. SNID — на наклейке снизу ноутбука.',tips:['SNID — 11–12 цифр на наклейке снизу.','Драйверы Windows 10 обычно подходят и для Windows 11.']},
+{id:'lenovo',name:'Lenovo',cat:'laptop',hue:'#ff4d6a',mono:'LE',aliases:['леново','thinkpad','ideapad','legion'],url:'https://pcsupport.lenovo.com/',links:[{t:'PC Support — автоопределение модели',u:'https://pcsupport.lenovo.com/'},{t:'Lenovo Support — общий портал',u:'https://support.lenovo.com/'}],win:['11','10','8.1','7'],pop:96,updated:'2026-11-25',note:'Автоопределение модели через Lenovo Service Bridge или поиск по серийному номеру.',tips:['Кнопка «Detect My Product» подберёт драйверы автоматически.','Lenovo Vantage из Microsoft Store держит систему обновлённой.','Для Legion драйвер GPU ставьте с сайта NVIDIA/AMD.']},
+{id:'hp',name:'HP',cat:'laptop',hue:'#2bd9ff',mono:'HP',aliases:['хп','hewlett','pavilion','omen','probook','elitebook'],url:'https://support.hp.com/ru-ru/drivers',links:[{t:'Драйверы HP (RU)',u:'https://support.hp.com/ru-ru/drivers'},{t:'Драйверы для ноутбуков HP',u:'https://support.hp.com/ru-ru/drivers/laptops'}],win:['11','10','8.1','7'],pop:90,updated:'2026-11-30',note:'Русская страница загрузки: определение модели автоматически или по серийному номеру.',tips:['Серийный номер: наклейка на днище или Fn+Esc.','HP Support Assistant сам находит обновления.']},
+{id:'dell',name:'Dell',cat:'laptop',hue:'#35b6ff',mono:'DE',aliases:['делл','alienware','latitude','inspiron','xps'],url:'https://www.dell.com/support/home',links:[{t:'Support Home — поиск по Service Tag',u:'https://www.dell.com/support/home'}],win:['11','10','8.1','7'],pop:88,updated:'2026-11-12',note:'Введите Service Tag (7 символов на днище) — сайт покажет драйверы именно для вашей конфигурации.',tips:['Service Tag — на наклейке снизу или в BIOS.','SupportAssist обновляет всё автоматически.']},
+{id:'msi',name:'MSI',cat:'laptop',hue:'#ff3d5e',mono:'MS',aliases:['мси','katana','stealth','raider','titan'],url:'https://ru.msi.com/support/download/',links:[{t:'Загрузки MSI (русский сайт)',u:'https://ru.msi.com/support/download/'},{t:'MSI Global — Driver Download',u:'https://www.msi.com/support/download/'}],win:['11','10','8.1','7'],pop:84,updated:'2026-11-20',note:'Русский раздел загрузок: выберите линейку (ноутбуки, платы, видеокарты) и точную модель.',tips:['Точная модель — на наклейке снизу (например, Katana GF66 12UE).','BIOS обновляйте только под свою ревизию.']},
+{id:'huawei',name:'Huawei',cat:'laptop',hue:'#ff5e7a',mono:'HW',aliases:['хуавей','matebook','honor','magicbook'],url:'https://consumer.huawei.com/ru/support/',links:[{t:'Поддержка Huawei (RU)',u:'https://consumer.huawei.com/ru/support/'}],win:['11','10'],pop:74,updated:'2026-10-28',note:'Драйверы MateBook ставятся и обновляются через фирменный PC Manager — раздел управления драйверами.',tips:['PC Manager → Драйверы — самый простой путь.','Honor MagicBook использует тот же PC Manager.']},
+{id:'samsung',name:'Samsung',cat:'laptop',hue:'#6e8bff',mono:'SA',aliases:['самсунг','galaxy book'],url:'https://www.samsung.com/ru/support/',links:[{t:'Поддержка Samsung (RU)',u:'https://www.samsung.com/ru/support/'}],win:['11','10'],pop:68,updated:'2026-10-15',note:'Для Galaxy Book используйте приложение Samsung Update — оно ставит все фирменные драйверы.',tips:['Samsung Update доступен в Microsoft Store.','Поиск по коду модели (например, NP750XEE).']},
+{id:'surface',name:'Microsoft Surface',cat:'laptop',hue:'#35e0ff',mono:'SF',aliases:['сурфейс','серфейс','surface pro','surface laptop'],url:'https://support.microsoft.com/en-us/surface/drivers-firmware/download-drivers-and-firmware-for-surface',links:[{t:'Drivers & Firmware для Surface',u:'https://support.microsoft.com/en-us/surface/drivers-firmware/download-drivers-and-firmware-for-surface'},{t:'Surface Pro — пакеты по моделям',u:'https://support.microsoft.com/en-us/surface/drivers-firmware/download-drivers-and-firmware-for-surface-pro'},{t:'Microsoft Download Center',u:'https://www.microsoft.com/en-us/download/drivers'}],win:['11','10'],pop:66,updated:'2026-12-05',note:'Официальные MSI-пакеты со всеми драйверами и прошивками сразу — выбирайте свою модель Surface.',tips:['Пакет .msi ставит всё разом — удобно после чистой установки.','Модель: Параметры → Система → О системе.']},
+{id:'chuwi',name:'Chuwi',cat:'chinese',hue:'#35c8ff',mono:'CH',aliases:['чуви','чви','hi10','hibook','corebook','minibook','gemibook','lapbook','ubook'],url:'https://support.chuwi.com/',links:[{t:'Support Center — драйверы и BIOS',u:'https://support.chuwi.com/'},{t:'Официальный форум — архивы драйверов',u:'https://forum.chuwi.com/'},{t:'Основной сайт Chuwi',u:'https://www.chuwi.com/'}],win:['11','10'],pop:98,updated:'2026-12-08',note:'Драйверы — в Support Center по модели и серийному номеру. Для старых моделей полные пакеты лежат на официальном форуме (Google Drive / OneDrive).',tips:['Модель и S/N — на задней крышке (Hi10 X, CoreBook X, MiniBook…).','Пакет драйверов с форума ставится через install.bat от имени администратора.','Драйвер тачскрина (Goodix/Silead) ищите в теме своей модели на форуме.']},
+{id:'teclast',name:'Teclast',cat:'chinese',hue:'#ff8a3d',mono:'TE',aliases:['текласт','t40','m40','p20','t50'],url:'https://en.teclast.com/firmwaredownload/',links:[{t:'Firmware Download — по ID продукта',u:'https://en.teclast.com/firmwaredownload/'},{t:'Teclast — основной сайт',u:'https://www.teclast.com/'}],win:['11','10','8.1'],pop:78,updated:'2026-11-05',note:'Прошивки и драйверы ищутся по ID продукта с задней крышки (например, M40SE_EEA). Файлы часто выложены на облачные диски.',tips:['ID продукта напечатан на задней крышке рядом с S/N.','В архиве обычно есть PDF-инструкция по установке.']},
+{id:'jumper',name:'Jumper',cat:'chinese',hue:'#ffd23d',mono:'JU',aliases:['джампер','джумпер','ezbook'],url:'https://www.jumper.com.cn/en/download/',links:[{t:'Download Center (EN)',u:'https://www.jumper.com.cn/en/download/'},{t:'Список драйверов EZbook',u:'https://en.jumper.com.cn/downloadcenter/list.aspx'},{t:'Jumper — основной сайт (CN)',u:'https://www.jumper.com.cn/'}],win:['11','10'],pop:72,updated:'2026-09-30',note:'Английский раздел загрузок китайского сайта: драйверы EZbook по модели. Сайт может открываться медленно.',tips:['Если сайт тормозит — попробуйте en.jumper.com.cn.','Тачскрин и звук ставьте строго под свою ревизию EZbook.']},
+{id:'maibenben',name:'Maibenben',cat:'chinese',hue:'#ff5edb',mono:'MB',aliases:['майбенбен','майбен','x558','x565','m547'],url:'https://www.maibenben.com/support/drive?t=website',links:[{t:'Драйверы и файлы (RU)',u:'https://www.maibenben.com/support/drive?t=website'},{t:'Maibenben — основной сайт',u:'https://www.maibenben.com/'}],win:['11','10'],pop:86,updated:'2026-12-01',note:'Русскоязычный раздел поддержки: выберите модель — драйверы, инструкции и Control Center для игровых X-серий.',tips:['Точная модель — на наклейке снизу (X558, M547…).','После чистой установки часть драйверов подтянется из Центра обновления.']},
+{id:'thunderobot',name:'Thunderobot',cat:'chinese',hue:'#ffb224',mono:'TH',aliases:['тандеробот','тундеробот','911','zero'],url:'https://thunderobot.ru/support/',links:[{t:'Драйверы и инструкции (RU)',u:'https://thunderobot.ru/support/'},{t:'Global Driver Download',u:'https://global.thunderobot.com/pages/download'}],win:['11','10'],pop:82,updated:'2026-11-22',note:'Русский сайт поддержки: конфигуратор по модели для ноутбуков 911/Zero и периферии. Все файлы проверены.',tips:['Выберите модель в конфигураторе — файлы безопасны для скачивания.','Control Center для подсветки и вентиляторов — там же.']},
+{id:'machenike',name:'Machenike',cat:'chinese',hue:'#ff6b5e',mono:'MK',aliases:['машенике','меченике','f117','l15'],url:'https://global.machenike.com/pages/download',links:[{t:'Driver Download (Global)',u:'https://global.machenike.com/pages/download'},{t:'Machenike — основной сайт',u:'https://global.machenike.com/'}],win:['11','10'],pop:76,updated:'2026-11-10',note:'Глобальный раздел загрузок бренда Haier: драйверы ноутбуков, клавиатур и геймпадов + утилита Machenike Mix.',tips:['Machenike Mix — фирменный центр управления устройством.','Для ноутбуков: Product Type → Laptops.']},
+{id:'ninkear',name:'Ninkear',cat:'chinese',hue:'#c86bff',mono:'NK',aliases:['нинкир','нинкеар','n15 air','n16 pro'],url:'https://ninkear.com/pages/drivers-download',links:[{t:'Drivers Download — по S/N',u:'https://ninkear.com/pages/drivers-download'},{t:'Download Center — файловый архив',u:'https://download.ninkear.com/'}],win:['11','10'],pop:70,updated:'2026-11-28',note:'Драйверы подбираются строго по серийному номеру с задней крышки (например, NKNBN15AIR…). Есть открытый файловый архив.',tips:['Сверьте S/N полностью — у одной модели бывают разные ревизии.','В архиве есть инструкция по установке Windows-драйверов.']},
+{id:'dere',name:'DERE',cat:'chinese',hue:'#5ee8b0',mono:'DR',aliases:['дере','d11','mbook'],url:'https://deremall.com/pages/drivers-download-center',links:[{t:'Drivers Download Center',u:'https://deremall.com/pages/drivers-download-center'},{t:'DERE — сайт бренда',u:'https://deremall.com/'}],win:['11','10'],pop:64,updated:'2026-10-20',note:'Официальный центр загрузок DERE. Если модели нет — запросите пакет у продавца или подберите драйвер по ID оборудования.',tips:['Драйверы тачпада и звука чаще всего нужны после переустановки.','Не нашли пакет — используйте поиск по ID оборудования ниже.']},
+{id:'bmax',name:'BMAX',cat:'chinese',hue:'#ff7a45',mono:'BM',aliases:['бмакс','y13','maxpad'],url:'https://www.bmaxit.com/download.html',links:[{t:'Download — по PN-коду',u:'https://www.bmaxit.com/download.html'},{t:'BMAX — основной сайт',u:'https://www.bmaxit.com/'}],win:['11','10'],pop:62,updated:'2026-10-08',note:'Введите 4-значный PN-код с корпуса устройства — сайт выдаст драйверы и образ Windows для вашей ревизии.',tips:['PN-код — на задней крышке или коробке (4 цифры).','Для планшетов Y11/Y13 есть полные образы системы.']},
+{id:'alldocube',name:'Alldocube',cat:'chinese',hue:'#4dc3ff',mono:'AL',aliases:['олдокуб','аллдокуб','iplay','iwork'],url:'https://www.alldocube.com/en/software/',links:[{t:'Software — прошивки и драйверы',u:'https://www.alldocube.com/en/software/'},{t:'Форум — Windows-модели iWork',u:'https://www.alldocube.com/en/forums/'}],win:['11','10'],pop:58,updated:'2026-09-18',note:'В основном Android-прошивки iPlay; для Windows-планшетов iWork пакеты драйверов ищите на официальном форуме.',tips:['Поиск по модели (например, iWork10 Pro).','Файлы часто на MEGA/Google Drive — ссылки со страниц модели.']},
+{id:'ardor',name:'ARDOR GAMING',cat:'russian',hue:'#ff3d5e',mono:'AG',aliases:['ардор','ардор гейминг','аргон','аргон геймер','argon','argon gamer','ardor','neo','rage','katana'],url:'https://ardor-gaming.com/drivers/',links:[{t:'Документация и ПО — все модели',u:'https://ardor-gaming.com/drivers/'},{t:'Карточки товаров DNS — софт и инструкции',u:'https://www.dns-shop.ru/'},{t:'О бренде и сервисные центры',u:'https://ardor-gaming.com/'}],win:['11','10'],pop:94,updated:'2026-12-06',note:'Российский игровой бренд DNS: ноутбуки NEO/RAGE, клавиатуры, мыши, мониторы. ПО — в разделе «Документация и ПО» и в карточке товара на dns-shop.ru.',tips:['Ищете «Аргон Геймер»? Это ARDOR GAMING — бренд DNS.','Выберите модель в списке — драйверы, прошивки и PDF-инструкции.','Нет файла в списке — откройте карточку товара на DNS, вкладка «Инструкции и файлы».']},
+{id:'dexp',name:'DEXP',cat:'russian',hue:'#ff9e2c',mono:'DX',aliases:['декс'],url:'https://www.dns-shop.ru/',links:[{t:'DNS — карточки товаров с драйверами',u:'https://www.dns-shop.ru/'}],win:['11','10','7'],pop:60,updated:'2026-10-30',note:'Собственный бренд DNS: драйверы и инструкции публикуются в карточке конкретного товара, раздел «Инструкции и файлы».',tips:['Найдите свой товар через поиск DNS по точной модели.','Для старых C/H-серий есть драйверы под Windows 7.']},
+{id:'digma',name:'Digma',cat:'russian',hue:'#58c7f3',mono:'DG',aliases:['дигма','citi','eve','linx'],url:'https://digma.ru/support/download/',links:[{t:'Загрузки DIGMA — по серийному номеру',u:'https://digma.ru/support/download/'},{t:'DIGMA Pro — драйверы',u:'https://digma.pro/support/downloads/'}],win:['11','10','8.1'],pop:56,updated:'2026-10-12',note:'Российский бренд бюджетных ноутбуков и планшетов. Подбор загрузок по серийному номеру; линейка Pro — на отдельном сайте.',tips:['Серийный номер — на наклейке снизу или в BIOS.','Для EVE/CITI после переустановки нужен пакет драйверов целиком.']},
+{id:'gigabyte',name:'Gigabyte',cat:'mb',hue:'#ff7a1a',mono:'GB',aliases:['гигабайт','aorus','b650','z790'],url:'https://www.gigabyte.com/Support',links:[{t:'Support Center — платы, карты, ноутбуки',u:'https://www.gigabyte.com/Support'},{t:'Download Center — по модели/SN',u:'https://www.gigabyte.com/us/Support/Consumer/Download'},{t:'AORUS — поддержка',u:'https://www.aorus.com/'}],win:['11','10','8.1','7'],pop:80,updated:'2026-11-26',note:'Материнские платы и видеокарты: поиск по модели или серийному номеру. Ревизия платы (rev.) указана на текстолите.',tips:['Скачивайте драйверы для своей ревизии (rev. 1.0 / 1.2…).','Audio, LAN и чипсет — на странице Support вашей модели.','GIGABYTE Control Center обновляет всё сам.']},
+{id:'asrock',name:'ASRock',cat:'mb',hue:'#9be83e',mono:'AR',aliases:['асрок','b550','steel legend'],url:'https://www.asrock.com/support/index.asp?cat=Drivers',links:[{t:'Support — Drivers / BIOS',u:'https://www.asrock.com/support/index.asp?cat=Drivers'},{t:'Live Update & App Shop',u:'https://www.asrock.com/feature/appshop/index.html'}],win:['11','10','8.1','7'],pop:72,updated:'2026-11-14',note:'Драйверы и BIOS по точной модели платы. App Shop обновляет драйверы автоматически.',tips:['Модель напечатана на самой плате крупным шрифтом.','Для AM4/AM5 сначала ставьте драйвер чипсета AMD.']},
+{id:'realtek',name:'Realtek',cat:'mb',hue:'#3fd2c7',mono:'RT',aliases:['реалтек','звук','аудио','alc','lan','сеть'],url:'https://www.realtek.com/Download/Overview?menu_id=276',links:[{t:'Download Overview — все категории',u:'https://www.realtek.com/Download/Overview?menu_id=276'},{t:'HD Audio Codecs — звук',u:'https://www.realtek.com/Download/List?cate_id=593'}],win:['11','10','8.1','7'],pop:75,updated:'2026-11-08',note:'Аудиокодеки ALC и сетевые чипы. Универсальные драйверы лучше брать со страницы вашей платы или ноутбука — там версии с настройками производителя.',tips:['«Нет звука» после переустановки — ставьте HD Audio Codec с сайта производителя платы.','Сетевые адаптеры — категория Communications Network ICs.']},
+{id:'nvidia',name:'NVIDIA',cat:'gpu',hue:'#9be83e',mono:'NV',aliases:['нвидиа','енвидиа','geforce','rtx','gtx'],url:'https://www.nvidia.com/ru-ru/drivers/',links:[{t:'Загрузка драйверов (RU)',u:'https://www.nvidia.com/ru-ru/drivers/'},{t:'Advanced Driver Search — архив версий',u:'https://www.nvidia.com/Download/Find.aspx/'},{t:'NVIDIA App — автообновление',u:'https://www.nvidia.com/en-us/software/nvidia-app/'}],win:['11','10','7'],pop:99,updated:'2026-12-09',note:'Game Ready и Studio драйверы для GeForce/RTX: ручной поиск по серии и модели или автообновление через NVIDIA App.',tips:['Ноутбучные карты — выбирайте серию «(Notebooks)».','Старые Fermi/Kepler — архивные версии в Advanced Search.','При артефактах помогает чистая установка через DDU.']},
+{id:'amd',name:'AMD',cat:'gpu',hue:'#ff4d5e',mono:'AM',aliases:['амд','радеон','radeon','ryzen','райзен'],url:'https://www.amd.com/en/support/download/drivers.html',links:[{t:'Drivers & Support — авто-детект',u:'https://www.amd.com/en/support/download/drivers.html'},{t:'AMD Support — каталог продуктов',u:'https://www.amd.com/en/support'}],win:['11','10','7'],pop:95,updated:'2026-12-04',note:'Adrenalin для Radeon и драйверы чипсетов Ryzen. Утилита Auto-Detect сама определит видеокарту и предложит свежий пакет.',tips:['Кнопка «Download Windows Drivers» ставит авто-детект утилиту.','Чипсеты: Chipsets → сокет (AM4/AM5) → модель.']},
+{id:'intel',name:'Intel',cat:'gpu',hue:'#2bd9ff',mono:'IN',aliases:['интел','uhd','iris','arc','wi-fi','wifi','bluetooth'],url:'https://www.intel.com/content/www/us/en/download-center/home.html',links:[{t:'Download Center',u:'https://www.intel.com/content/www/us/en/download-center/home.html'},{t:'Driver & Support Assistant (DSA)',u:'https://www.intel.com/content/www/us/en/support/detect.html'}],win:['11','10','7'],pop:93,updated:'2026-12-03',note:'Графика UHD/Iris/Arc, Wi-Fi и Bluetooth. DSA сканирует систему и предлагает только подходящие обновления.',tips:['Wi-Fi и Bluetooth — самые частые драйверы после чистой установки.','DSA работает из браузера и ничего лишнего не ставит.']},
+{id:'logitech',name:'Logitech',cat:'periph',hue:'#00c8e0',mono:'LG',aliases:['лоджитек','логитек','g hub','mx','g pro'],url:'https://support.logi.com/hc/ru',links:[{t:'Поддержка Logitech (RU)',u:'https://support.logi.com/hc/ru'},{t:'G HUB — игровая серия G',u:'https://www.logitechg.com/en-us/innovation/g-hub.html'},{t:'Logi Options+ — MX и офисные',u:'https://www.logitech.com/en-us/software/logi-options-plus.html'}],win:['11','10','7'],pop:77,updated:'2026-11-16',note:'Мыши и клавиатуры: G HUB для игровой серии G, Options+ для MX/офисных, SetPoint для старых моделей.',tips:['Устройства до 2015 года — SetPoint или Logitech Gaming Software.','Приёмники Unifying/Bolt настраиваются в Options+.']},
+{id:'razer',name:'Razer',cat:'periph',hue:'#7ce84c',mono:'RZ',aliases:['рейзер','разер','synapse','deathadder','blackwidow'],url:'https://www.razer.com/synapse',links:[{t:'Razer Synapse',u:'https://www.razer.com/synapse'},{t:'Razer Support',u:'https://mysupport.razer.com/'}],win:['11','10'],pop:71,updated:'2026-11-02',note:'Вся периферия Razer работает через Synapse — драйверы, подсветка и макросы в одном приложении.',tips:['Synapse 3 — для большинства актуальных устройств.','Старые девайсы могут требовать Synapse 2.']},
+{id:'a4tech',name:'A4Tech / Bloody',cat:'periph',hue:'#ff6b4d',mono:'A4',aliases:['а4тех','а4тек','bloody','блади','x7'],url:'https://www.bloody.com/en/download.php',links:[{t:'Bloody — софт для мышей и клавиатур',u:'https://www.bloody.com/en/download.php'},{t:'A4Tech Download — по модели',u:'https://www.a4tech.com/download.aspx'}],win:['11','10','8.1','7'],pop:54,updated:'2026-09-25',note:'Мыши и клавиатуры Bloody: WorkShop/Bloody 7–8 для игровых; утилиты X7 и офисных серий — на сайте A4Tech по модели.',tips:['Если модели нет в списке — отдельного ПО для неё не существует.','Ставьте WorkShop под свою серию (V, W, A…).']}
+];
+const TOOLS=[
+{name:'Intel Driver & Support Assistant',hue:'#2bd9ff',mono:'IN',badge:'auto',badgeText:'Автоопределение',url:'https://www.intel.com/content/www/us/en/support/detect.html',links:[],note:'Сканирует ПК и обновляет драйверы Intel: графика, Wi-Fi, Bluetooth, чипсет. Работает из браузера.'},
+{name:'NVIDIA App',hue:'#9be83e',mono:'NV',badge:'auto',badgeText:'Автоопределение',url:'https://www.nvidia.com/en-us/software/nvidia-app/',links:[],note:'Game Ready и Studio драйверы плюс настройки игр. Официальная замена GeForce Experience.'},
+{name:'AMD Software: Adrenalin',hue:'#ff4d5e',mono:'AM',badge:'auto',badgeText:'Автоопределение',url:'https://www.amd.com/en/support/download/drivers.html',links:[],note:'Авто-детект для Radeon и чипсетов AM4/AM5, ручная загрузка по модели, запись и оверлей.'},
+{name:'Snappy Driver Installer Origin',hue:'#9be83e',mono:'SD',badge:'ok',badgeText:'Рекомендуем',url:'https://www.snappy-driver-installer.org/',links:[{t:'Страница автора (Glenn)',u:'https://www.glenn.delahoy.com/snappy-driver-installer-origin/'}],note:'Открытый код, без рекламы и бандлов. Офлайн-пакеты — спасение, когда после переустановки нет даже сети.'},
+{name:'DriverPack Solution',hue:'#ffb224',mono:'DP',badge:'warn',badgeText:'С осторожностью',url:'https://driverpack.io/',links:[],note:'Огромная база, но установщик предлагает дополнительное ПО. Снимайте все галочки и используйте экспертный режим.'},
+{name:'Microsoft Update Catalog',hue:'#35e0ff',mono:'MS',badge:'ok',badgeText:'Официально',url:'https://www.catalog.update.microsoft.com/',links:[],note:'Архив всех сертифицированных Microsoft драйверов. Ищите по ID оборудования, ставьте .cab через диспетчер устройств.'}
+];
+const GUIDES=[
+{q:'Как узнать точную модель и серийный номер',a:'<ol><li>Нажмите <kbd>Win</kbd>+<kbd>R</kbd>, введите <code class="mono">msinfo32</code> — в строках «Модель системы» и «Изготовитель» будет то, что нужно вводить на сайте производителя.</li><li>На ноутбуках модель и S/N продублированы <b>на наклейке снизу</b> или под батареей. У Chuwi, Ninkear, BMAX и Teclast ищите также <b>PN / ID продукта</b> на задней крышке.</li><li>Если наклейка стёрлась: командная строка → <code class="mono">wmic csproduct get name,identifyingnumber</code>.</li></ol>'},
+{q:'Бренда нет в каталоге — что делать',a:'<ol><li>Используйте <b>поиск по ID оборудования</b> выше — он находит драйверы даже для безымянных устройств.</li><li>Откройте <b>Параметры → Центр обновления → Дополнительные параметры → Необязательные обновления</b> — Windows часто сама предлагает нужные драйверы.</li><li>Напишите продавцу (Ozon/AliExpress) или в поддержку бренда — для китайских ноутбуков это нормальный способ получить полный драйвер-пак.</li><li>Крайний вариант — офлайн-пакеты <b>SDI Origin</b> из раздела «Утилиты».</li></ol>'},
+{q:'Установка драйвера вручную, без установщика',a:'<ol><li>Распакуйте ZIP/архив в отдельную папку (не запускайте файлы прямо из архива).</li><li><b>Диспетчер устройств</b> → правый клик по устройству → <b>Обновить драйвер</b> → «Найти драйверы на этом компьютере» → укажите папку, галочка «Включая вложенные папки».</li><li>У Chuwi и подобных в пакете есть <code class="mono">install.bat</code> — запускайте <b>от имени администратора</b> и дождитесь конца скрипта.</li><li>После установки — перезагрузка. Порядок: сначала чипсет, затем графика, звук, сеть, тачпад.</li></ol>'},
+{q:'Windows 11 и драйверы от старых систем',a:'<ul><li>Почти все драйверы <b>Windows 10 подходят для Windows 11</b> — ставьте смело, если свежих нет.</li><li>Установщик от Windows 7/8 запускайте в <b>режиме совместимости</b>: правый клик → Свойства → Совместимость.</li><li>Сам драйвер (INF) от Win7 x64 часто встаёт на Win10/11 через диспетчер устройств, даже если установщик отказывается работать.</li><li>Отключать проверку подписи драйверов — крайняя мера; лучше найдите подписанную версию по ID оборудования.</li></ul>'}
+];
+const HW_EXAMPLES=[
+{label:'NVIDIA GTX 1050 Ti',v:'PCI\\VEN_10DE&DEV_1C82'},
+{label:'Wi-Fi Realtek (USB)',v:'USB\\VID_0BDA&PID_C811'},
+{label:'Звук Realtek ALC256',v:'HDAUDIO\\FUNC_01&VEN_10EC&DEV_0256'},
+{label:'Неизвестное PCI',v:'PCI\\VEN_168C&DEV_0042'}
+];
+const POPULAR=['chuwi','ardor','asus','maibenben','thunderobot','nvidia'];
+const CUSTOM_HUES=['#3d7bff','#2bd9ff','#9be83e','#ffb224','#ff5edb','#8f7bff','#ff6b4d','#5ee8b0'];
+/* ============ storage & state ============ */
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const state={
+q:'',cat:'all',win:'any',sort:'pop',view:LS.get('drv_view','grid'),
+favs:LS.get('drv_favs',['chuwi','ardor','asus']),
+custom:LS.get('drv_custom',[]),
+views:LS.get('drv_views',[{id:'v1',name:'Китайские ноутбуки',q:'',cat:'chinese',win:'any',sort:'pop'},{id:'v2',name:'Под Windows 7',q:'',cat:'all',win:'7',sort:'pop'}]),
+reports:new Set(LS.get('drv_reports',[])),
+selectMode:false,selected:new Set(),drawerId:null,editId:null
+};
+const persist=()=>{LS.set('drv_favs',state.favs);LS.set('drv_custom',state.custom);LS.set('drv_views',state.views);LS.set('drv_reports',Array.from(state.reports));LS.set('drv_view',state.view)};
+const allEntries=()=>DATA.concat(state.custom);
+const findEntry=id=>allEntries().find(e=>e.id===id);
+/* ============ toasts ============ */
+function toast(type,msg,action){
+  const box=$('#toasts');
+  while(box.children.length>=4)box.removeChild(box.firstChild);
+  const el=document.createElement('div');
+  el.className='toast '+type;
+  const icn=type==='success'?'check':type==='danger'?'trash':type==='warn'?'warn':'info';
+  const life=action?7000:4200;
+  el.innerHTML=ic(icn)+'<span>'+esc(msg)+'</span>'+(action?'<button class="tact">'+esc(action.label)+'</button>':'')+'<i class="tprog" style="animation-duration:'+life+'ms"></i>';
+  box.appendChild(el);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('in')));
+  let killed=false;
+  const kill=()=>{if(killed)return;killed=true;el.classList.add('out');setTimeout(()=>el.remove(),320)};
+  const t=setTimeout(kill,life);
+  if(action)el.querySelector('.tact').addEventListener('click',()=>{clearTimeout(t);action.fn();kill()});
+  el.addEventListener('click',ev=>{if(!ev.target.closest('.tact')){clearTimeout(t);kill()}});
+}
+async function copyText(txt,msg){
+  try{await navigator.clipboard.writeText(txt)}
+  catch(e){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e2){}ta.remove()}
+  toast('success',msg||'Ссылка скопирована');
+}
+/* ============ render ============ */
+function highlight(name){
+  const q=norm(state.q);
+  if(q.length<2)return esc(name);
+  const i=norm(name).indexOf(q);
+  if(i<0)return esc(name);
+  return esc(name.slice(0,i))+'<mark>'+esc(name.slice(i,i+q.length))+'</mark>'+esc(name.slice(i+q.length));
+}
+function cardHTML(e,i,anim){
+  const fav=state.favs.includes(e.id),sel=state.selected.has(e.id),rep=state.reports.has(e.id);
+  const c=CATS[e.cat]||CATS.laptop;
+  return '<article class="card'+(sel?' sel':'')+'" data-act="open" data-id="'+e.id+'" style="--h:'+e.hue+';'+(anim?'animation-delay:'+Math.min(i*35,420)+'ms':'')+'">'
+  +'<span class="selbox">'+ic('check')+'</span>'
+  +(rep?'<span class="repdot" title="Вы пометили: ссылка требует проверки"></span>':'')
+  +'<div class="card-top"><span class="mt">'+esc(e.mono)+'</span><div class="card-id"><h3>'+highlight(e.name)+'</h3><div class="card-sub">'
+  +(e.custom?'<span class="badge mine-b">'+ic('edit')+'ваша запись</span>':'<span class="badge ok-b">'+ic('shield')+'официальный источник</span>')
+  +'</div></div><button class="star'+(fav?' on':'')+'" data-act="fav" data-id="'+e.id+'" title="'+(fav?'Убрать из избранного':'В избранное')+'">'+ic('star')+'</button></div>'
+  +'<p class="card-note">'+esc(e.note)+'</p>'
+  +'<div class="card-tags"><span class="cat-chip" style="--h:'+c.hue+'">'+ic(c.icon)+esc(c.label)+'</span>'
+  +(e.win||[]).map(w=>'<span class="winpill">Win '+esc(w)+'</span>').join('')+'</div>'
+  +'<div class="card-foot"><a class="btn sm prime" href="'+esc(e.url)+'" target="_blank" rel="noopener noreferrer" data-act="go">'+ic('download')+'Драйверы</a>'
+  +'<button class="btn sm ghost" data-act="open" data-id="'+e.id+'">Подробнее'+ic('right')+'</button>'
+  +'<span class="upd">'+fmtDate(e.updated)+'</span></div></article>';
+}
+function favHTML(e){
+  return '<div class="favcard" draggable="true" data-id="'+e.id+'" style="--h:'+e.hue+'">'
+  +'<span class="grip">'+ic('grip')+'</span><span class="mt">'+esc(e.mono)+'</span><b data-fact="open" data-id="'+e.id+'">'+esc(e.name)+'</b>'
+  +'<button class="fbtn" data-fact="left" data-id="'+e.id+'" title="Левее">'+ic('left')+'</button>'
+  +'<button class="fbtn" data-fact="right" data-id="'+e.id+'" title="Правее">'+ic('right')+'</button>'
+  +'<button class="fbtn rm" data-fact="rm" data-id="'+e.id+'" title="Убрать">'+ic('x')+'</button></div>';
+}
+function renderChips(){
+  const all=allEntries();
+  const counts={all:all.length};
+  Object.keys(CATS).forEach(k=>counts[k]=all.filter(e=>e.cat===k).length);
+  let h='<button class="cchip'+(state.cat==='all'?' on':'')+'" data-cat="all" style="--h:var(--cyan)">'+ic('grid')+'Все<small>'+counts.all+'</small></button>';
+  Object.keys(CATS).forEach(k=>{h+='<button class="cchip'+(state.cat===k?' on':'')+'" data-cat="'+k+'" style="--h:'+CATS[k].hue+'">'+ic(CATS[k].icon)+esc(CATS[k].label)+'<small>'+counts[k]+'</small></button>'});
+  $('#catChips').innerHTML=h;
+}
+function renderViews(){
+  const row=$('#viewsRow');
+  if(!state.views.length){row.innerHTML='<span style="font-size:12px;color:var(--ink3)">пока пусто — сохраните текущие фильтры</span>';return}
+  row.innerHTML=state.views.map(v=>{
+    const on=v.q===state.q&&v.cat===state.cat&&v.win===state.win&&v.sort===state.sort;
+    return '<span class="vchip'+(on?' on':'')+'" data-view="'+v.id+'" title="Применить вид">'+esc(v.name)+'<button data-vdel="'+v.id+'" title="Удалить вид">'+ic('x')+'</button></span>';
+  }).join('');
+}
+function renderFavs(){
+  const entries=state.favs.map(findEntry).filter(Boolean);
+  $('#favBlock').hidden=!entries.length;
+  $('#favStrip').innerHTML=entries.map(favHTML).join('');
+}
+function renderGrid(anim){
+  const list=filterEntries(allEntries(),state.q,state.cat,state.win,state.sort);
+  const grid=$('#grid');
+  grid.className='grid'+(state.view==='list'?' list':'')+(state.selectMode?' selecting':'')+(anim?' anim':'');
+  $('#catCount').textContent='Показано '+list.length+' из '+allEntries().length+' · обновлено 10.12.2026';
+  if(!list.length){
+    grid.innerHTML='<div class="empty">'+ic('search')+'<h3>Ничего не нашлось</h3><p>По запросу «'+esc(state.q||'—')+'» с текущими фильтрами пусто. Попробуйте сбросить фильтры, добавить бренд или найти драйвер по ID оборудования.</p><div class="row"><button class="btn" data-eact="reset">'+ic('refresh')+'Сбросить фильтры</button><button class="btn prime" data-eact="add">'+ic('plus')+'Добавить бренд</button><a class="btn acid" href="#hwid">'+ic('zap')+'Искать по ID</a></div></div>';
+    return;
+  }
+  grid.innerHTML=list.map((e,i)=>cardHTML(e,i,anim)).join('');
+}
+function renderToolbar(){
+  if($('#heroSearch').value!==state.q)$('#heroSearch').value=state.q;
+  if($('#catSearch').value!==state.q)$('#catSearch').value=state.q;
+  $('#winSel').value=state.win;$('#sortSel').value=state.sort;
+  $('#viewGrid').classList.toggle('on',state.view==='grid');
+  $('#viewList').classList.toggle('on',state.view==='list');
+  const active=state.q||state.cat!=='all'||state.win!=='any';
+  $('#resetBtn').classList.toggle('dis',!active);
+  $('#selectBtn').classList.toggle('prime',state.selectMode);$('#selectBtn').classList.toggle('ghost',!state.selectMode);
+  $('#bulkBar').classList.toggle('open',state.selectMode);
+  $('#bulkCount').textContent=state.selected.size+' выбрано';
+}
+function render(anim){renderChips();renderViews();renderFavs();renderGrid(anim);renderToolbar()}
+/* ============ favorites ============ */
+function toggleFav(id){
+  const i=state.favs.indexOf(id);
+  const e=findEntry(id);
+  if(i>=0){state.favs.splice(i,1);toast('info',(e?e.name:'')+' — убрано из избранного')}
+  else{state.favs.push(id);toast('success',(e?e.name:'')+' — в избранном')}
+  persist();render(false);
+  if(state.drawerId===id)fillDrawer(id);
+}
+function moveFav(id,dir){
+  const i=state.favs.indexOf(id),j=i+dir;
+  if(i<0||j<0||j>=state.favs.length)return;
+  state.favs.splice(i,1);state.favs.splice(j,0,id);persist();renderFavs();
+}
+/* ============ selection ============ */
+function toggleSel(id){
+  if(state.selected.has(id))state.selected.delete(id);else state.selected.add(id);
+  renderGrid(false);renderToolbar();
+}
+function exitSelect(){state.selectMode=false;state.selected.clear();renderGrid(false);renderToolbar()}
+/* ============ drawer ============ */
+function fillDrawer(id){
+  const e=findEntry(id);if(!e)return;
+  const c=CATS[e.cat]||CATS.laptop;
+  const fav=state.favs.includes(id),rep=state.reports.has(id);
+  const links=(e.links&&e.links.length?e.links:[{t:'Страница драйверов',u:e.url}]);
+  $('#drawer').style.setProperty('--h',e.hue);
+  $('#drawer').innerHTML=
+  '<div class="dhead"><button class="iconbtn x" data-dact="close" aria-label="Закрыть">'+ic('x')+'</button>'
+  +'<div class="row"><span class="mt">'+esc(e.mono)+'</span><div><h3>'+esc(e.name)+'</h3><div class="dsub">'
+  +'<span class="cat-chip" style="--h:'+c.hue+'">'+ic(c.icon)+esc(c.label)+'</span>'
+  +(e.custom?'<span class="badge mine-b">'+ic('edit')+'ваша запись</span>':'<span class="badge ok-b">'+ic('shield')+'официально</span>')
+  +(rep?'<span class="badge" style="color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 40%,transparent)">'+ic('warn')+'проверяется</span>':'')
+  +'</div></div></div></div>'
+  +'<div class="dbody">'
+  +'<h4>'+ic('info')+'О бренде и загрузках</h4><p class="dnote">'+esc(e.note)+'</p>'
+  +'<h4>'+ic('link')+'Официальные ссылки · '+links.length+'</h4>'
+  +links.map(l=>'<div class="lrow"><span class="lic">'+ic('link')+'</span><div class="lm"><b>'+esc(l.t)+'</b><span>'+esc(domainOf(l.u))+'</span></div>'
+    +'<button class="iconbtn" data-dact="copy" data-copy="'+esc(l.u)+'" title="Копировать ссылку">'+ic('copy')+'</button>'
+    +'<a class="iconbtn" href="'+esc(l.u)+'" target="_blank" rel="noopener noreferrer" title="Открыть">'+ic('ext')+'</a></div>').join('')
+  +((e.tips&&e.tips.length)?'<h4>'+ic('spark')+'Советы для этого бренда</h4><ul class="tips">'+e.tips.map(t=>'<li>'+ic('check')+'<span>'+esc(t)+'</span></li>').join('')+'</ul>':'')
+  +'<h4>'+ic('cpu')+'Совместимость</h4><div class="dmeta">'+(e.win||[]).map(w=>'<span class="winpill" style="font-size:11.5px;padding:5px 10px">Windows '+esc(w)+'</span>').join('')
+  +'<span class="winpill" style="font-size:11.5px;padding:5px 10px">обновлено '+fmtDate(e.updated)+'</span></div>'
+  +'</div>'
+  +'<div class="dfoot"><div class="main-row">'
+  +'<a class="btn prime" href="'+esc(e.url)+'" target="_blank" rel="noopener noreferrer">'+ic('download')+'Открыть страницу драйверов'+ic('ext')+'</a>'
+  +'<button class="btn'+(fav?'':' ghost')+'" data-dact="fav" data-id="'+e.id+'" title="Избранное" style="'+(fav?'color:var(--amber);border-color:color-mix(in srgb,var(--amber) 45%,transparent)':'')+'">'+ic('star')+'</button></div>'
+  +'<div class="sub-row">'
+  +'<button class="btn sm ghost" data-dact="copy" data-copy="'+esc(e.url)+'">'+ic('copy')+'Копировать ссылку</button>'
+  +(e.custom
+    ?'<button class="btn sm ghost" data-dact="edit" data-id="'+e.id+'">'+ic('edit')+'Изменить</button><button class="btn sm danger" data-dact="del" data-id="'+e.id+'">'+ic('trash')+'Удалить</button>'
+    :'<button class="btn sm ghost" data-dact="report" data-id="'+e.id+'">'+ic('warn')+(rep?'Снять пометку':'Ссылка не работает?')+'</button>')
+  +'</div></div>';
+}
+function openDrawer(id){
+  state.drawerId=id;fillDrawer(id);
+  $('#drawerScrim').classList.add('open');$('#drawer').classList.add('open');
+  document.body.classList.add('lock');
+}
+function closeDrawer(){
+  state.drawerId=null;
+  $('#drawerScrim').classList.remove('open');$('#drawer').classList.remove('open');
+  if(!$('#modalScrim').classList.contains('open'))document.body.classList.remove('lock');
+}
+/* ============ custom CRUD ============ */
+function initials(name){
+  const w=String(name).trim().split(/\s+/);
+  return (w.length>1?(w[0][0]||'')+(w[1][0]||''):String(name).slice(0,2)).toUpperCase();
+}
+function hueFor(name){let h=0;for(const ch of String(name))h=(h*31+ch.charCodeAt(0))>>>0;return CUSTOM_HUES[h%CUSTOM_HUES.length]}
+function normalizeUrl(v){
+  v=String(v||'').trim();
+  if(!v)return '';
+  if(!/^https?:\/\//i.test(v))v='https://'+v;
+  try{const u=new URL(v);if(!u.hostname.includes('.'))return null;return u.href}catch(e){return null}
+}
+function openModal(editId){
+  state.editId=editId||null;
+  const e=editId?findEntry(editId):null;
+  $('#modalTitle').textContent=e?'Изменить запись':'Добавить производителя';
+  $('#fCat').innerHTML=Object.keys(CATS).map(k=>'<option value="'+k+'">'+esc(CATS[k].label)+'</option>').join('');
+  $('#fWins').innerHTML=['11','10','8.1','7'].map(w=>'<label class="wcheck"><input type="checkbox" value="'+w+'"'+((e?(e.win||[]):['11','10']).includes(w)?' checked':'')+'>Win '+w+'</label>').join('');
+  $('#fName').value=e?e.name:'';
+  $('#fCat').value=e?e.cat:'chinese';
+  $('#fUrl').value=e?e.url:'';
+  $('#fSite').value=e&&e.links&&e.links[1]?e.links[1].u:'';
+  $('#fNote').value=e?e.note:'';
+  $('#fErr').classList.remove('show');
+  $('#modalScrim').classList.add('open');document.body.classList.add('lock');
+  setTimeout(()=>$('#fName').focus(),80);
+}
+function closeModal(){$('#modalScrim').classList.remove('open');if(!state.drawerId)document.body.classList.remove('lock')}
+function saveForm(ev){
+  ev.preventDefault();
+  const name=$('#fName').value.trim();
+  const url=normalizeUrl($('#fUrl').value);
+  const siteRaw=$('#fSite').value.trim();
+  const site=siteRaw?normalizeUrl(siteRaw):'';
+  const err=m=>{const el=$('#fErr');el.textContent=m;el.classList.add('show')};
+  if(name.length<2)return err('Введите название бренда (минимум 2 символа).');
+  if(!url)return err('Ссылка на страницу драйверов выглядит некорректно. Пример: https://brand.com/drivers');
+  if(siteRaw&&!site)return err('Ссылка на основной сайт выглядит некорректно.');
+  const wins=Array.from($('#fWins').querySelectorAll('input:checked')).map(i=>i.value);
+  const note=$('#fNote').value.trim();
+  const links=[{t:'Страница драйверов',u:url}];
+  if(site)links.push({t:'Сайт производителя',u:site});
+  if(state.editId){
+    const e=findEntry(state.editId);
+    if(e&&e.custom){Object.assign(e,{name:name,cat:$('#fCat').value,url:url,links:links,win:wins.length?wins:['11','10'],note:note||'Добавлено вами вручную.',mono:initials(name),hue:hueFor(name),aliases:[norm(name)],updated:new Date().toISOString().slice(0,10)})}
+    persist();closeModal();render(false);
+    if(state.drawerId===state.editId)fillDrawer(state.editId);
+    toast('success','Запись обновлена: '+name);
+  }else{
+    const id='u'+Date.now().toString(36);
+    state.custom.push({id:id,name:name,cat:$('#fCat').value,hue:hueFor(name),mono:initials(name),aliases:[norm(name)],url:url,links:links,win:wins.length?wins:['11','10'],pop:999,updated:new Date().toISOString().slice(0,10),note:note||'Добавлено вами вручную.',tips:[],custom:true});
+    persist();closeModal();state.sort='pop';render(true);
+    toast('success','Добавлено: '+name,{label:'Открыть',fn:()=>openDrawer(id)});
+  }
+}
+function deleteEntries(ids){
+  const snapC=state.custom.slice(),snapF=state.favs.slice();
+  const names=state.custom.filter(e=>ids.includes(e.id)).map(e=>e.name);
+  state.custom=state.custom.filter(e=>!ids.includes(e.id));
+  state.favs=state.favs.filter(f=>!ids.includes(f));
+  ids.forEach(i=>state.selected.delete(i));
+  if(ids.includes(state.drawerId))closeDrawer();
+  persist();render(false);
+  toast('danger',names.length===1?'Удалено: '+names[0]:'Удалено записей: '+names.length,{label:'Отменить',fn:()=>{state.custom=snapC;state.favs=snapF;persist();render(false);toast('success','Восстановлено')}});
+}
+/* ============ views ============ */
+function saveView(){
+  const name=$('#viewName').value.trim()||('Вид '+(state.views.length+1));
+  state.views.push({id:'v'+Date.now().toString(36),name:name,q:state.q,cat:state.cat,win:state.win,sort:state.sort});
+  $('#viewName').value='';$('#viewForm').classList.remove('open');
+  persist();renderViews();toast('success','Вид сохранён: '+name);
+}
+function applyView(id){
+  const v=state.views.find(x=>x.id===id);if(!v)return;
+  state.q=v.q;state.cat=v.cat;state.win=v.win;state.sort=v.sort;
+  render(true);
+}
+/* ============ hwid ============ */
+function renderHwid(){
+  const raw=$('#hwidInput').value;
+  const r=parseHWID(raw);
+  const meta=$('#hwidMeta');
+  const setBtn=(el,href)=>{if(href){el.href=href;el.classList.remove('dis')}else{el.removeAttribute('href');el.classList.add('dis')}};
+  if(r.empty){
+    meta.innerHTML='<span class="hw-hint">Вставьте строку вида PCI\\VEN_XXXX&amp;DEV_XXXX — распознаем автоматически.</span>';
+    setBtn($('#hwidCatalog'),null);setBtn($('#hwidDevid'),null);setBtn($('#hwidGoogle'),null);
+  }else if(!r.ok){
+    meta.innerHTML='<span class="hw-hint warn">Не похоже на ИД оборудования — нужен фрагмент VEN_XXXX&amp;DEV_XXXX (или VID/PID). Можно поискать строку в Google.</span>';
+    setBtn($('#hwidCatalog'),null);setBtn($('#hwidDevid'),null);
+    setBtn($('#hwidGoogle'),'https://www.google.com/search?q='+encodeURIComponent(r.raw+' драйвер'));
+  }else{
+    meta.innerHTML='<span class="hw-chip type">'+esc(r.type)+'</span>'
+    +'<span class="hw-chip hit">'+esc(r.vkey+'_'+r.v)+(r.vendor?' · '+esc(r.vendor):'')+'</span>'
+    +'<span class="hw-chip">'+esc(r.dkey+'_'+r.d)+'</span>'
+    +'<span class="hw-hint ok">'+(r.vendor?'Производитель распознан — ищите драйвер в каталогах.':'Код распознан — начните с Update Catalog.')+'</span>';
+    setBtn($('#hwidCatalog'),r.urls.catalog);setBtn($('#hwidDevid'),r.urls.devid);setBtn($('#hwidGoogle'),r.urls.google);
+  }
+  $('#hwidCopy').classList.toggle('dis',!raw.trim());
+}
+/* ============ static builds ============ */
+function buildStatics(){
+  $$('[data-ic]').forEach(el=>{el.outerHTML=ic(el.dataset.ic)});
+  $('#themeBtn').innerHTML=ic(document.documentElement.dataset.theme==='dark'?'sun':'moon');
+  $('#heroChips').insertAdjacentHTML('beforeend',POPULAR.map(id=>{const e=findEntry(id);return e?'<button class="pchip" data-pop="'+id+'">'+esc(e.name)+'</button>':''}).join(''));
+  $('#toolsGrid').innerHTML=TOOLS.map(t=>{
+    const bcls=t.badge==='ok'?'tb-ok':t.badge==='warn'?'tb-warn':'tb-auto';
+    const bicn=t.badge==='ok'?'shield':t.badge==='warn'?'warn':'zap';
+    return '<div class="tool rv" style="--h:'+t.hue+'"><div class="thead"><span class="mt">'+esc(t.mono)+'</span><div><h3>'+esc(t.name)+'</h3><span class="tbadge '+bcls+'">'+ic(bicn)+esc(t.badgeText)+'</span></div></div><p>'+esc(t.note)+'</p><div class="trow"><a class="btn sm prime" href="'+esc(t.url)+'" target="_blank" rel="noopener noreferrer">'+ic('download')+'Скачать'+ic('ext')+'</a>'
+    +t.links.map(l=>'<a class="btn sm ghost" href="'+esc(l.u)+'" target="_blank" rel="noopener noreferrer">'+esc(l.t)+ic('ext')+'</a>').join('')
+    +'<button class="btn sm ghost" data-tcopy="'+esc(t.url)+'" title="Копировать ссылку">'+ic('copy')+'</button></div></div>';
+  }).join('');
+  $('#guideList').innerHTML=GUIDES.map((g,i)=>'<details class="acc"'+(i===0?' open':'')+'><summary><span class="qn">0'+(i+1)+'</span>'+esc(g.q)+ic('chev')+'</summary><div class="acc-body">'+g.a+'</div></details>').join('')
+  +'<div class="safety">'+ic('warn')+'<div><b>Правило безопасности:</b> скачивайте драйверы только с официальных сайтов из этого каталога. «Ускорители драйверов» с рекламой часто ставят лишнее ПО. Из сторонних инструментов доверенный — <b>SDI Origin</b>: открытый код, без бандлов.</div></div>';
+  $('#hwidExamples').innerHTML=HW_EXAMPLES.map((x,i)=>'<button class="exchip" data-ex="'+i+'" title="'+esc(x.v)+'">'+esc(x.label)+'</button>').join('');
+}
+/* ============ events ============ */
+function bind(){
+  const setQuery=v=>{state.q=v;render(false)};
+  $('#heroSearch').addEventListener('input',e=>setQuery(e.target.value));
+  $('#heroSearch').addEventListener('keydown',e=>{if(e.key==='Enter')$('#catalog').scrollIntoView({behavior:'smooth'})});
+  $('#catSearch').addEventListener('input',e=>setQuery(e.target.value));
+  $('#winSel').addEventListener('change',e=>{state.win=e.target.value;render(true)});
+  $('#sortSel').addEventListener('change',e=>{state.sort=e.target.value;render(true)});
+  $('#viewGrid').addEventListener('click',()=>{state.view='grid';persist();render(false)});
+  $('#viewList').addEventListener('click',()=>{state.view='list';persist();render(false)});
+  $('#resetBtn').addEventListener('click',()=>{state.q='';state.cat='all';state.win='any';render(true);toast('info','Фильтры сброшены')});
+  $('#catChips').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;state.cat=b.dataset.cat;render(true)});
+  $('#heroChips').addEventListener('click',e=>{const b=e.target.closest('[data-pop]');if(b)openDrawer(b.dataset.pop)});
+  $('#devmanBtn').addEventListener('click',()=>{$('#hwid').scrollIntoView({behavior:'smooth'});setTimeout(()=>{$('#hwidInput').value='PCI\\VEN_168C&DEV_0042';renderHwid();$('#hwidInput').focus()},600)});
+  /* grid delegation */
+  $('#grid').addEventListener('click',e=>{
+    const empty=e.target.closest('[data-eact]');
+    if(empty){const a=empty.dataset.eact;if(a==='reset'){state.q='';state.cat='all';state.win='any';render(true)}else if(a==='add')openModal();return}
+    const el=e.target.closest('[data-act]');if(!el)return;
+    const act=el.dataset.act,id=el.dataset.id||el.closest('[data-id]').dataset.id;
+    if(act==='go'){e.stopPropagation();return}
+    if(act==='fav'){toggleFav(id);return}
+    if(state.selectMode){toggleSel(id);return}
+    if(act==='open')openDrawer(id);
+  });
+  /* favorites */
+  $('#favStrip').addEventListener('click',e=>{
+    const b=e.target.closest('[data-fact]');if(!b)return;
+    const id=b.dataset.id,act=b.dataset.fact;
+    if(act==='open')openDrawer(id);
+    else if(act==='rm')toggleFav(id);
+    else if(act==='left')moveFav(id,-1);
+    else if(act==='right')moveFav(id,1);
+  });
+  let dragFav=null;
+  const strip=$('#favStrip');
+  strip.addEventListener('dragstart',e=>{const c=e.target.closest('.favcard');if(!c)return;dragFav=c.dataset.id;c.classList.add('dragging');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dragFav)}catch(err){}});
+  strip.addEventListener('dragover',e=>{
+    e.preventDefault();
+    const c=e.target.closest('.favcard');
+    strip.querySelectorAll('.favcard').forEach(x=>x.classList.remove('dleft','dright'));
+    if(!c||c.dataset.id===dragFav)return;
+    const r=c.getBoundingClientRect();
+    c.classList.add(e.clientX<r.left+r.width/2?'dleft':'dright');
+  });
+  strip.addEventListener('drop',e=>{
+    e.preventDefault();
+    const c=e.target.closest('.favcard');
+    if(!c||!dragFav||c.dataset.id===dragFav)return;
+    const r=c.getBoundingClientRect();
+    const after=e.clientX>=r.left+r.width/2;
+    const arr=state.favs,from=arr.indexOf(dragFav);
+    let to=arr.indexOf(c.dataset.id)+(after?1:0);
+    if(from<0)return;
+    arr.splice(from,1);if(from<to)to--;
+    arr.splice(to,0,dragFav);
+    persist();renderFavs();
+  });
+  strip.addEventListener('dragend',()=>{dragFav=null;strip.querySelectorAll('.favcard').forEach(x=>x.classList.remove('dleft','dright','dragging'))});
+  /* views */
+  $('#saveViewBtn').addEventListener('click',()=>{$('#viewForm').classList.toggle('open');if($('#viewForm').classList.contains('open'))$('#viewName').focus()});
+  $('#viewSave').addEventListener('click',saveView);
+  $('#viewCancel').addEventListener('click',()=>{$('#viewForm').classList.remove('open');$('#viewName').value=''});
+  $('#viewName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();saveView()}});
+  $('#viewsRow').addEventListener('click',e=>{
+    const del=e.target.closest('[data-vdel]');
+    if(del){const id=del.dataset.vdel;const v=state.views.find(x=>x.id===id);state.views=state.views.filter(x=>x.id!==id);persist();renderViews();toast('info','Вид удалён'+(v?': '+v.name:''));return}
+    const chip=e.target.closest('[data-view]');
+    if(chip)applyView(chip.dataset.view);
+  });
+  /* selection */
+  $('#selectBtn').addEventListener('click',()=>{if(state.selectMode)exitSelect();else{state.selectMode=true;renderGrid(false);renderToolbar()}});
+  $('#bulkClear').addEventListener('click',exitSelect);
+  $('#bulkFav').addEventListener('click',()=>{
+    if(!state.selected.size)return toast('warn','Сначала выберите карточки');
+    let n=0;state.selected.forEach(id=>{if(!state.favs.includes(id)){state.favs.push(id);n++}});
+    persist();render(false);if(n)toast('success','В избранное добавлено: '+n);else toast('info','Все выбранные уже в избранном');
+  });
+  $('#bulkDel').addEventListener('click',()=>{
+    if(!state.selected.size)return toast('warn','Сначала выберите карточки');
+    const ids=Array.from(state.selected).filter(id=>{const e=findEntry(id);return e&&e.custom});
+    if(!ids.length)return toast('warn','Удалять можно только записи, добавленные вами');
+    deleteEntries(ids);
+  });
+  /* drawer */
+  $('#drawerScrim').addEventListener('click',closeDrawer);
+  $('#drawer').addEventListener('click',e=>{
+    const b=e.target.closest('[data-dact]');if(!b)return;
+    const act=b.dataset.dact;
+    if(act==='close')closeDrawer();
+    else if(act==='copy')copyText(b.dataset.copy);
+    else if(act==='fav')toggleFav(b.dataset.id);
+    else if(act==='edit')openModal(b.dataset.id);
+    else if(act==='del')deleteEntries([b.dataset.id]);
+    else if(act==='report'){
+      const id=b.dataset.id;
+      if(state.reports.has(id)){state.reports.delete(id);toast('info','Пометка снята')}
+      else{state.reports.add(id);toast('warn','Спасибо! Ссылка помечена как требующая проверки')}
+      persist();fillDrawer(id);renderGrid(false);
+    }
+  });
+  /* modal */
+  $('#addBtn').addEventListener('click',()=>openModal());
+  $('#modalX').addEventListener('click',closeModal);
+  $('#modalCancel').addEventListener('click',closeModal);
+  $('#modalScrim').addEventListener('click',e=>{if(e.target===$('#modalScrim'))closeModal()});
+  $('#brandForm').addEventListener('submit',saveForm);
+  /* hwid */
+  $('#hwidInput').addEventListener('input',renderHwid);
+  $('#hwidCopy').addEventListener('click',()=>copyText($('#hwidInput').value.trim(),'ID скопирован'));
+  $('#hwidExamples').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;$('#hwidInput').value=HW_EXAMPLES[+b.dataset.ex].v;renderHwid()});
+  ['hwidCatalog','hwidDevid','hwidGoogle'].forEach(id=>{$('#'+id).addEventListener('click',e=>{if(e.currentTarget.classList.contains('dis'))e.preventDefault()})});
+  /* tools copy */
+  $('#toolsGrid').addEventListener('click',e=>{const b=e.target.closest('[data-tcopy]');if(b)copyText(b.dataset.tcopy)});
+  /* theme */
+  $('#themeBtn').addEventListener('click',()=>{
+    const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
+    document.documentElement.dataset.theme=next;
+    try{localStorage.setItem('drv_theme',next)}catch(e){}
+    $('#themeBtn').innerHTML=ic(next==='dark'?'sun':'moon');
+  });
+  /* mobile menu */
+  $('#burger').addEventListener('click',()=>$('#mobileMenu').classList.toggle('open'));
+  $('#mobileMenu').addEventListener('click',e=>{if(e.target.closest('a'))$('#mobileMenu').classList.remove('open')});
+  $('#toTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  /* keyboard */
+  document.addEventListener('keydown',e=>{
+    const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+    if((e.key==='/'&&!typing)||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();$('#catSearch').focus();$('#catalog').scrollIntoView({behavior:'smooth'});return}
+    if(e.key==='Escape'){
+      if($('#modalScrim').classList.contains('open'))closeModal();
+      else if(state.drawerId)closeDrawer();
+      else if($('#viewForm').classList.contains('open'))$('#viewForm').classList.remove('open');
+      else if(state.selectMode)exitSelect();
+      else if($('#mobileMenu').classList.contains('open'))$('#mobileMenu').classList.remove('open');
+    }
+  });
+}
+/* ============ observers & init ============ */
+function initObservers(){
+  if(!('IntersectionObserver' in window)){$$('.rv').forEach(el=>el.classList.add('in'));return}
+  const ro=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');ro.unobserve(x.target)}}),{threshold:.08});
+  $$('.rv').forEach(el=>ro.observe(el));
+  const spy=new IntersectionObserver(es=>es.forEach(x=>{
+    if(x.isIntersecting){$$('#mainNav a').forEach(a=>a.classList.toggle('active',a.dataset.spy===x.target.id))}
+  }),{rootMargin:'-35% 0px -55% 0px'});
+  ['catalog','hwid','tools','guide'].forEach(id=>{const el=document.getElementById(id);if(el)spy.observe(el)});
+}
+function animateCounters(){
+  const total=allEntries().length;
+  const links=allEntries().reduce((s,e)=>s+1+((e.links||[]).length>1?e.links.length-1:0),0);
+  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const run=(el,to)=>{
+    if(reduce){el.textContent=to;return}
+    const t0=performance.now(),dur=900;
+    const tick=t=>{const p=Math.min(1,(t-t0)/dur);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)};
+    requestAnimationFrame(tick);
+  };
+  run($('#stBrands'),total);run($('#stLinks'),links);
+}
+buildStatics();bind();render(true);renderHwid();initObservers();animateCounters();
+</script>
+</body>
+</html>
